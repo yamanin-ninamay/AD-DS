@@ -11,6 +11,8 @@ related:
   - fsmo-roles
   - global-catalog
   - sites-and-subnets
+  - rodc
+  - ad-dns-and-dc-locator
 refs:
   - title: "How the Data Store Works"
     author: "Microsoft (archived)"
@@ -75,7 +77,7 @@ The arrows show the request path from a client interface down to the physical fi
 
 ## How it works
 
-LDAP queries are served by the DSA from its local replica; originating writes are transacted and logged before being applied, then propagated to replication partners ([[replication]]). A subset of DCs also act as a [[global-catalog]], holding partial replicas of other domains' partitions, and specific DCs hold the [[fsmo-roles]] for single-master operations. A DC's placement in a [[sites-and-subnets|site]] affects which clients prefer it and which replication connections the KCC generates.
+LDAP queries are served by the DSA from its local replica; originating writes are transacted and logged before being applied, then propagated to replication partners ([[replication]]). A subset of DCs also act as a [[global-catalog]], holding partial replicas of other domains' partitions, and specific DCs hold the [[fsmo-roles]] for single-master operations. A DC's placement in a [[sites-and-subnets|site]] affects which clients prefer it and which replication connections the KCC generates. Net Logon publishes the SRV records clients use to locate a DC in their site through AD-integrated DNS ([[ad-dns-and-dc-locator]]). A [[rodc]] holds a filtered, read-only replica instead of accepting originating writes.
 
 ## Concrete example
 

@@ -372,3 +372,39 @@ terms:
     aliases: [Mandatory Label]
     definition: "A mandatory integrity SID in the token evaluated before the DACL under Mandatory Integrity Control."
     page: mandatory-integrity-control
+  - term: AD-integrated DNS
+    aliases: [AD DNS, ForestDNSZones, DomainDNSZones]
+    definition: "DNS zones stored as application partitions in AD DS and replicated with directory data; clients use SRV records in these zones to locate domain controllers."
+    page: ad-dns-and-dc-locator
+  - term: SRV record
+    aliases: [_ldap._tcp, _kerberos._tcp, _msdcs]
+    definition: "A DNS service location record used by Windows clients to find domain controllers, Kerberos KDCs and the global catalog."
+    page: ad-dns-and-dc-locator
+  - term: DC locator
+    aliases: [DcLocate, DsGetDcName]
+    definition: "The client-side process that uses DNS SRV records and site information to select a domain controller."
+    page: ad-dns-and-dc-locator
+  - term: RODC
+    aliases: [Read-Only Domain Controller]
+    definition: "A domain controller holding a filtered, read-only replica and a restricted credential cache, intended for sites with weaker physical control."
+    page: rodc
+  - term: Functional level
+    aliases: [DFL, FFL, Domain Functional Level, Forest Functional Level]
+    definition: "The domain or forest mode that determines which AD DS features and account types are available."
+    page: functional-levels
+  - term: Windows LAPS
+    aliases: [LAPS, Local Administrator Password Solution, msLAPS]
+    definition: "A feature that manages and backs up local administrator passwords, storing them in AD DS or Entra ID with ACL-controlled retrieval."
+    page: windows-laps
+  - term: UAC
+    aliases: [User Account Control, Admin Approval Mode, Filtered Token]
+    definition: "Windows mechanism that produces a filtered token for an administrative logon and requires elevation to obtain the full token."
+    page: uac-and-token-filtering
+  - term: Protected Users
+    aliases: []
+    definition: "A security group whose members receive protections such as no NTLM, no delegation and AES-only Kerberos, requiring a domain functional level of 2012 R2 or later for full behavior."
+    page: builtin-privileged-groups
+  - term: Built-in groups
+    aliases: [Administrators, Domain Admins, Enterprise Admins, Schema Admins]
+    definition: "Predefined groups with default privileges, created by Windows or AD DS and protected by AdminSDHolder when privileged."
+    page: builtin-privileged-groups

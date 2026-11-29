@@ -13,6 +13,7 @@ related:
   - security-tokens
   - domain-controllers
   - ad-database-concepts
+  - windows-laps
 refs:
   - title: "Computer class"
     author: "Microsoft"
@@ -65,7 +66,7 @@ The schema lists `servicePrincipalName` on `User`, inherited by `computer`, as n
 
 ## Machine credentials and domain controllers
 
-The machine's secret for its domain account is directory credential material, while the running system also holds an encrypted copy as an LSA secret for offline or startup use; these are distinct stores [Microsoft Learn: Credentials Processes in Windows Authentication](https://learn.microsoft.com/en-us/windows-server/security/windows-authentication/credentials-processes-in-windows-authentication). For a domain controller the picture has an extra layer: the DC is represented in the directory by a server object and a child `nTDSDSA` (NTDS Settings) object in the configuration partition, whose `invocationId` identifies the database instance and changes after a restore [Microsoft Learn: How the Data Store Works (archived)](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc772829(v=ws.10)). That representation is the DC's directory-service identity, not the computer account itself; see [[domain-controllers]] and [[replication]].
+The machine's secret for its domain account is directory credential material, while the running system also holds an encrypted copy as an LSA secret for offline or startup use; these are distinct stores [Microsoft Learn: Credentials Processes in Windows Authentication](https://learn.microsoft.com/en-us/windows-server/security/windows-authentication/credentials-processes-in-windows-authentication). For a domain controller the picture has an extra layer: the DC is represented in the directory by a server object and a child `nTDSDSA` (NTDS Settings) object in the configuration partition, whose `invocationId` identifies the database instance and changes after a restore [Microsoft Learn: How the Data Store Works (archived)](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc772829(v=ws.10)). That representation is the DC's directory-service identity, not the computer account itself; see [[domain-controllers]] and [[replication]]. The local Administrator password of a domain-joined machine can instead be managed by [[windows-laps]], which stores it in AD under the computer object.
 
 ## Relationships to principals, groups and ACLs
 

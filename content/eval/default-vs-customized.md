@@ -12,6 +12,7 @@ related:
   - configuration-drift
   - evidence-and-verification
   - gp-processing
+  - functional-levels
 refs:
   - title: "Security baselines guide"
     author: "Microsoft Learn (officedocspr5)"
@@ -71,7 +72,7 @@ Microsoft's baseline guidance states that a setting is enforced only when it mit
 3. **Tattooing.** Security settings are merged into a local security database, so removing a GPO does not necessarily restore a prior default [Microsoft Learn: Security policy settings — persistence](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings). [[security-settings-engine]] covers this mechanism.
 4. **Protected-object enforcement.** AdminSDHolder's descriptor is periodically reapplied by SDProp to protected principals, so an ACL edit can be reversed on a schedule [Microsoft Learn: Appendix C — Protected Accounts and Groups](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory). A documented "default" ACL is especially unreliable there.
 5. **Replication and refresh timing.** GPC and GPT replicate independently; clients read whichever DC they discover and refresh on their own schedule. A default may be present on one DC but not yet on another — see [[replication]] and [[configuration-drift]].
-6. **Version and edition differences.** Default logging, refresh behavior and group scope have changed across Windows versions; documentation itself contains conflicting refresh passages. Any default claim must carry a version and be verified.
+6. **Version and edition differences.** Default logging, refresh behavior and group scope have changed across Windows versions; documentation itself contains conflicting refresh passages. Domain and forest [[functional-levels]] are another version-dependent state whose feature gates must be read from the environment. Any default claim must carry a version and be verified.
 7. **Cached state.** Cached logon verifiers allow sign-in without domain validation, and cached credentials can be stale after a password change [Microsoft Learn: Cached domain logon information — more information](https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/cached-domain-logon-information). The observed behavior can differ from the directory's configured state.
 8. **Interface mismatch.** `secpol.msc` shows the local GPO, not the effective audit policy; `auditpol /get /category:*` reports the defined subcategory settings [Microsoft Learn: AuditPol and Local Security Policy results may differ](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/auditpol-local-security-policy-results-differ). A console's "default" label is not proof.
 

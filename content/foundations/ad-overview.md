@@ -11,6 +11,8 @@ related:
   - replication
   - global-catalog
   - source-vs-result
+  - ad-dns-and-dc-locator
+  - rodc
 refs:
   - title: "Active Directory Domain Services overview"
     author: "Microsoft"
@@ -61,7 +63,7 @@ AD DS does not have one kind of "account". The identity used by a person, a mach
 |---|---|---|
 | User account | Domain `user` object in AD DS (`userPrincipalName`, `sAMAccountName`) | [[users]] |
 | Computer / machine account | Domain `computer` object; holds its own password and SPNs | [[computers]] |
-| Group | Group object; only security groups appear in DACLs | [[groups]] and [[group-scope-and-membership]] |
+| Group | Group object; only security groups appear in DACLs | [[groups]], [[group-scope-and-membership]] and [[builtin-privileged-groups]] |
 | Traditional service account | A domain user object reused as a service identity | [[service-accounts]] |
 | sMSA / gMSA / dMSA | Managed-service-account objects in AD DS with system-managed secrets | [[managed-service-accounts]] |
 | Virtual account | Local `NT SERVICE\<name>` identity; authenticates on the network as the computer account | [[service-accounts]] |
@@ -86,6 +88,8 @@ Each mechanism has exactly one canonical home; other sections cross-link rather 
 | 8 | BloodHound and AD Visibility | [[bh-architecture]] | Collectors, data categories, provenance, graph model, [[data-limitations]] |
 | 9 | Defensive Auditing and Verification | [[evidence-and-verification]] | Evidence-source map, per-domain audits, baselines, reliability |
 | 10 | Tools and Evidence Sources | [[powershell-ad]] | Per-tool subsystem, data accessed, displayed/hidden, raw vs calculated |
+
+The foundations domain also covers how clients find a DC through AD-integrated DNS ([[ad-dns-and-dc-locator]]), how a [[rodc]] holds a filtered replica, and how [[functional-levels]] gate available features.
 
 ## The seven-layer model
 

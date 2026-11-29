@@ -9,7 +9,7 @@ related:
   - lsass
   - user-rights
   - windows-security-objects
-  - windows-auditing
+  - uac-and-token-filtering
   - authentication-fundamentals
   - permission-evaluation
   - security-policy
@@ -79,7 +79,7 @@ Winlogon collects credentials through credential providers and passes them throu
 
 1. A caller supplies credentials; Winlogon and LSA validate them against the local SAM or, for a domain account, against the account-issuing authority through Netlogon.
 2. LSA translates the validated identity and its group membership into SIDs. Special identities such as Interactive, Network or Authenticated Users are assigned by the system according to the logon context, not administered as ordinary groups [Microsoft Learn: Special Identity Groups](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-special-identities-groups).
-3. LSA builds a token: user SID, group SIDs, a logon SID, privileges drawn from the LSA policy database, local groups from SAM, plus owner, primary group, default DACL and type information [Microsoft Learn: Access Tokens — Access token contents](https://learn.microsoft.com/en-us/windows/win32/secauthz/access-tokens).
+3. LSA builds a token: user SID, group SIDs, a logon SID, privileges drawn from the LSA policy database, local groups from SAM, plus owner, primary group, default DACL and type information [Microsoft Learn: Access Tokens — Access token contents](https://learn.microsoft.com/en-us/windows/win32/secauthz/access-tokens). With UAC Admin Approval Mode, an administrator can receive a filtered standard-user token alongside the elevated one ([[uac-and-token-filtering]]).
 4. A process uses that primary token, or a thread uses an impersonation token when serving a client.
 5. On an access request, the SRM compares requested rights with the object's DACL, matching ACE trustees against token SIDs; disabled SIDs are ignored, deny ACEs for requested rights win, and rights not granted by any allow ACE are denied [Microsoft Learn: How AccessCheck Works — DACLs](https://learn.microsoft.com/en-us/windows/win32/secauthz/how-dacls-control-access-to-an-object). The full algorithm is canonicalized at [[permission-evaluation]].
 6. Privileged system operations are a separate check: the token must both hold and have enabled the relevant privilege [Microsoft Learn: Privileges](https://learn.microsoft.com/en-us/windows/win32/secauthz/privileges).

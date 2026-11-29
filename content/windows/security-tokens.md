@@ -12,7 +12,7 @@ related:
   - user-rights
   - windows-security-architecture
   - authentication-fundamentals
-  - effective-permissions
+  - uac-and-token-filtering
   - lsass
 refs:
   - title: "Access Tokens"
@@ -79,7 +79,7 @@ Token content is produced at logon from authentication results, resolved group m
 
 1. **Construction.** On successful authentication LSA creates a security context containing the token. The [[sids|SIDs]] in it come from the identity and group resolution performed for that logon; privileges come from [[user-rights|user-rights assignments]] in the LSA policy database.
 2. **Primary and impersonation.** Every process has a primary token. A thread that serves a client may have an impersonation token as well; during an access check the system uses the impersonation token if the thread is impersonating [Microsoft Learn: How AccessCheck Works — primary vs impersonation](https://learn.microsoft.com/en-us/windows/win32/secauthz/how-dacls-control-access-to-an-object). Network logon returns an impersonation token needing duplication to become primary [Microsoft Learn: LogonUserA — dwLogonType and Remarks](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-logonusera).
-3. **Restriction.** `CreateRestrictedToken` can disable SIDs, remove privileges and add restricting SIDs. During evaluation the system ignores disabled group SIDs [Microsoft Learn: How AccessCheck Works — DACLs](https://learn.microsoft.com/en-us/windows/win32/secauthz/how-dacls-control-access-to-an-object).
+3. **Restriction.** `CreateRestrictedToken` can disable SIDs, remove privileges and add restricting SIDs. During evaluation the system ignores disabled group SIDs [Microsoft Learn: How AccessCheck Works — DACLs](https://learn.microsoft.com/en-us/windows/win32/secauthz/how-dacls-control-access-to-an-object). UAC Admin Approval Mode likewise yields a filtered token whose administrator SIDs are deny-only until elevation ([[uac-and-token-filtering]]).
 4. **Privilege state.** `AdjustTokenPrivileges` enables or disables privileges; it does not grant or revoke them. Privilege checks require the privilege to be both held and enabled [Microsoft Learn: Privileges — privilege check behavior](https://learn.microsoft.com/en-us/windows/win32/secauthz/privileges). Most privileges are disabled by default.
 5. **Evaluation.** The SRM walks the DACL in order, comparing token SIDs with ACE trustees and requested rights; the token is one input, the descriptor the other [Microsoft Learn: How AccessCheck Works — DACL sequence](https://learn.microsoft.com/en-us/windows/win32/secauthz/how-dacls-control-access-to-an-object). See [[permission-evaluation]] for the full algorithm.
 6. **Snapshot semantics.** Changing group membership or a rights assignment does not rewrite existing tokens. A change becomes effective for an account at its next logon; no reboot is required [Microsoft Learn: Access this computer from the network — Policy management](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/access-this-computer-from-the-network).

@@ -13,6 +13,7 @@ related:
   - service-accounts
   - authentication-fundamentals
   - security-descriptors
+  - builtin-privileged-groups
 refs:
   - title: "Security Identifiers (Windows Server)"
     author: "Microsoft"
@@ -55,7 +56,7 @@ AD DS needs one authorization vocabulary that works across interactive logon, se
 
 For domain principals, the SID is stored in `objectSid` on the User/Group object in AD DS; for local principals it is held in a protected area of the local registry. Its string form is `S-R-X-Y1-…-Yn`, where the leading subauthorities form the domain identifier and the final subauthority is the RID. RID uniqueness in a domain is maintained by the RID master FSMO allocating blocks to DCs, each used once [Microsoft Learn: Security Identifiers (Windows Server)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-identifiers).
 
-Domain SIDs therefore look like `S-1-5-21-<domain>-<RID>`; built-in groups use `S-1-5-32-<RID>` and are local in scope, though on DCs they are effectively domain-wide. Well-known SIDs such as `S-1-1-0` (Everyone), `S-1-5-11` (Authenticated Users), `S-1-5-10` (Principal Self), `S-1-3-0` (Creator Owner), `S-1-3-1` (Creator Group), `S-1-3-4` (Owner Rights) and the `S-1-16-*` integrity levels are defined by the OS rather than issued per account [Microsoft Learn: Well-known SIDs](https://learn.microsoft.com/en-us/windows/win32/secauthz/well-known-sids).
+Domain SIDs therefore look like `S-1-5-21-<domain>-<RID>`; built-in groups use `S-1-5-32-<RID>` and are local in scope, though on DCs they are effectively domain-wide. The built-in privileged groups and Protected Users are described in [[builtin-privileged-groups]]. Well-known SIDs such as `S-1-1-0` (Everyone), `S-1-5-11` (Authenticated Users), `S-1-5-10` (Principal Self), `S-1-3-0` (Creator Owner), `S-1-3-1` (Creator Group), `S-1-3-4` (Owner Rights) and the `S-1-16-*` integrity levels are defined by the OS rather than issued per account [Microsoft Learn: Well-known SIDs](https://learn.microsoft.com/en-us/windows/win32/secauthz/well-known-sids).
 
 ## The kinds of principal
 

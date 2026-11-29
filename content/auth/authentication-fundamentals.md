@@ -11,6 +11,7 @@ related:
   - ldap-authentication
   - security-tokens
   - windows-security-architecture
+  - ad-dns-and-dc-locator
 refs:
   - title: "Windows Authentication Concepts"
     author: "Microsoft (robinharwood)"
@@ -49,7 +50,7 @@ Applications need an authenticated connection without embedding protocol logic, 
 
 ## Technical definition
 
-Three credential paths matter. **Interactive logon** passes collected credentials through `secur32.dll` to `lsasrv.dll` and an authentication package; **application/service logon** uses the SSPI context calls above; **service logon** is initiated by the service controller with the account configured for that service [Microsoft Learn: Credentials Processes](https://learn.microsoft.com/en-us/windows-server/security/windows-authentication/credentials-processes-in-windows-authentication). On a DC the Key Distribution Center (KDC) starts inside the LSA process and cannot be stopped; the KDC shares keys with principals in its realm and issues time-limited tickets [Microsoft Learn: Key Distribution Center](https://learn.microsoft.com/en-us/windows/win32/secauthn/key-distribution-center).
+Three credential paths matter. **Interactive logon** passes collected credentials through `secur32.dll` to `lsasrv.dll` and an authentication package; **application/service logon** uses the SSPI context calls above; **service logon** is initiated by the service controller with the account configured for that service [Microsoft Learn: Credentials Processes](https://learn.microsoft.com/en-us/windows-server/security/windows-authentication/credentials-processes-in-windows-authentication). On a DC the Key Distribution Center (KDC) starts inside the LSA process and cannot be stopped; the KDC shares keys with principals in its realm and issues time-limited tickets [Microsoft Learn: Key Distribution Center](https://learn.microsoft.com/en-us/windows/win32/secauthn/key-distribution-center). Clients locate that KDC/DC through the SRV records registered in AD-integrated DNS by Net Logon ([[ad-dns-and-dc-locator]]).
 
 ## Architecture / where the information resides
 

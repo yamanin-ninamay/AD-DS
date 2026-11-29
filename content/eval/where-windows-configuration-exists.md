@@ -13,6 +13,7 @@ related:
   - direct-vs-policy-configuration
   - effective-state
   - source-vs-result
+  - windows-laps
 refs:
   - title: "Registry Policy File Format"
     author: "Microsoft"
@@ -59,7 +60,7 @@ Windows configuration is the state a host actually holds: registry values, files
 | Event log configuration | Per-log configuration and `.evtx` files under the Windows logs directory | Event log service; retention is per log | `wevtutil gl`, Event Viewer; [[security-event-logs]] |
 | Runtime credentials and context | LSASS memory, Kerberos ticket cache, security hive cached verifiers | LSA / LSASS at logon; Kerberos for network access | `whoami /all`, `klist`; [[security-tokens]] |
 
-Managed policy values are rewritten or removed on each refresh, whereas preferences write to normal locations and tattoo by default [Microsoft Learn: Define GPOs](https://learn.microsoft.com/en-us/training/modules/implement-group-policy-objects/2-define-gpos). A direct registry edit to a preference location therefore persists until a refresh overwrites it, while an edit to a managed policy key is normally temporary. `registry.pol` itself uses a binary record format in which the file's `Machine` or `User` location supplies the HKLM/HKCU root [Microsoft Learn: Registry Policy File Format](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/Policy/registry-policy-file-format).
+Managed policy values are rewritten or removed on each refresh, whereas preferences write to normal locations and tattoo by default [Microsoft Learn: Define GPOs](https://learn.microsoft.com/en-us/training/modules/implement-group-policy-objects/2-define-gpos). A direct registry edit to a preference location therefore persists until a refresh overwrites it, while an edit to a managed policy key is normally temporary. `registry.pol` itself uses a binary record format in which the file's `Machine` or `User` location supplies the HKLM/HKCU root [Microsoft Learn: Registry Policy File Format](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/Policy/registry-policy-file-format). A local Administrator password managed by [[windows-laps]] is an example of a host credential whose source is a directory attribute on the computer object rather than the local SAM.
 
 ## Storage -> application -> evaluation -> evidence
 

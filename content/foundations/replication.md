@@ -11,6 +11,8 @@ related:
   - sites-and-subnets
   - global-catalog
   - fsmo-roles
+  - rodc
+  - functional-levels
 refs:
   - title: "How the Active Directory Replication Model Works"
     author: "Microsoft (archived)"
@@ -81,6 +83,7 @@ Topology is also directory data: site, subnet, siteLink, server, `nTDSDSA` and c
 - **Sites and site links**: a site groups well-connected subnets and is independent of domain boundaries. The KCC computes intersite paths over site links, costs, schedules and bridgeheads; site links are logical paths, not necessarily physical routes. By default they are transitive.
 - **Global Catalog**: a GC receives a partial replica of other domains' partitions using the same machinery, restricted to PAS attributes ([[global-catalog]]). Universal group membership caching substitutes for a GC in a site without one.
 - **FSMO roles**: the PDC Emulator receives urgent password/lockout changes via MS-SAMS ([[fsmo-roles]]).
+- **RODC**: a [[rodc]] pulls a filtered, read-only copy of the domain partition and does not originate writes to it.
 
 ## How it works
 
@@ -89,6 +92,8 @@ Replication is **pull-based with change notification**: a source notifies partne
 The **up-to-dateness vector** records, per originating DC, the highest originating USN received, so already-received attributes are not resent. The **high-watermark** records the latest change from a given source for a given partition, letting the source skip whole objects; together they provide propagation dampening. [Microsoft Learn: How the Active Directory Replication Model Works (archived)](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc772726(v=ws.10))
 
 **Intrasite**, writable DCs form a bidirectional ring with shortcuts in large sites. **Intersite**, the topology is layered spanning trees with bridgeheads; the KCC routes around failed DCs and can create temporary cross-site links when a site's DCs are all down. [Microsoft Learn: Active Directory Replication Concepts](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts)
+
+Which replication features are available — linked-value replication being one example — is gated by the domain and forest [[functional-levels]].
 
 ## Concrete example
 

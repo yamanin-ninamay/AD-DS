@@ -13,6 +13,7 @@ related:
   - ad-acls
   - user-rights
   - admin-sdholder-and-protected-objects
+  - builtin-privileged-groups
 refs:
   - title: "Active Directory Security Groups"
     author: "Microsoft"
@@ -90,7 +91,7 @@ Assigning a principal to a security group grants the rights and permissions assi
 
 ## Relationships with other components
 
-Every domain group has a SID derived from the domain SID plus a RID allocated by the RID master; well-known and built-in groups use defined SID values [Microsoft Learn: Security Identifiers (Windows Server)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-identifiers). Analysis of *which* principals end up in a token is the subject of [[group-membership-resolution]], and the decision that follows from a token and a descriptor is [[permission-evaluation]] / [[effective-permissions]]. Protected groups — including Administrators, Domain Admins and Enterprise Admins — have their ACLs reset from the AdminSDHolder template by SDProp, so delegated ACEs on those objects may be overwritten [Microsoft Learn: Appendix C — Protected Accounts and Groups](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory). See [[admin-sdholder-and-protected-objects]].
+Every domain group has a SID derived from the domain SID plus a RID allocated by the RID master; well-known and built-in groups use defined SID values [Microsoft Learn: Security Identifiers (Windows Server)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-identifiers). Analysis of *which* principals end up in a token is the subject of [[group-membership-resolution]], and the decision that follows from a token and a descriptor is [[permission-evaluation]] / [[effective-permissions]]. Protected groups — including Administrators, Domain Admins and Enterprise Admins — have their ACLs reset from the AdminSDHolder template by SDProp, so delegated ACEs on those objects may be overwritten [Microsoft Learn: Appendix C — Protected Accounts and Groups](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory). See [[admin-sdholder-and-protected-objects]]. The built-in privileged groups themselves are catalogued in [[builtin-privileged-groups]].
 
 ## Concrete example
 

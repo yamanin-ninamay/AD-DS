@@ -10,6 +10,8 @@ related:
   - security-principals
   - directory-data-storage
   - sites-and-subnets
+  - ad-dns-and-dc-locator
+  - functional-levels
 refs:
   - title: "Understanding the Active Directory Logical Model"
     author: "Microsoft (robinharwood)"
@@ -43,7 +45,7 @@ Windows systems can be organized either as independent workstations (local accou
 
 ## Technical definition
 
-A domain has three concrete roles. It is an **identity and account store** holding security principals such as users, groups and computers; an **authentication and trust boundary** whose DCs authenticate principals and whose domains are joined by automatic two-way transitive trusts within the forest; and a **replication unit** whose DCs are peers, each holding a full writable replica of that domain's partition [Microsoft OpenSpecs: MS-ADOD](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adod/9003d65b-05eb-4ba1-a006-dd617476319d). Domain-wide operations (RID allocation, password/lockout handling, infrastructure changes) are single-mastered by the domain-wide [[fsmo-roles]]. A domain's functional level determines available features and is a version-dependent state that must be read from `rootDSE`, not assumed.
+A domain has three concrete roles. It is an **identity and account store** holding security principals such as users, groups and computers; an **authentication and trust boundary** whose DCs authenticate principals and whose domains are joined by automatic two-way transitive trusts within the forest; and a **replication unit** whose DCs are peers, each holding a full writable replica of that domain's partition [Microsoft OpenSpecs: MS-ADOD](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adod/9003d65b-05eb-4ba1-a006-dd617476319d). Domain-wide operations (RID allocation, password/lockout handling, infrastructure changes) are single-mastered by the domain-wide [[fsmo-roles]]. A domain's functional level determines available features and is a version-dependent state that must be read from `rootDSE`, not assumed. The feature gates at each domain and forest level are described in [[functional-levels]].
 
 ## Architecture / where the information resides
 
@@ -58,7 +60,7 @@ Domain objects — users, groups, computers, OUs, and containers such as Builtin
 
 ## How it works
 
-A logon for a domain principal is serviced by a DC that holds a writable copy of the domain partition; because all such DCs are peers, any of them can originate a change and replicate it to the others ([[replication]]). The global catalog supplies universal group membership and forest-wide searches when the target is outside the local domain ([[global-catalog]]). Clients locate a nearby DC using site information, which is a physical/topological concept independent of the domain namespace ([[sites-and-subnets]]).
+A logon for a domain principal is serviced by a DC that holds a writable copy of the domain partition; because all such DCs are peers, any of them can originate a change and replicate it to the others ([[replication]]). The global catalog supplies universal group membership and forest-wide searches when the target is outside the local domain ([[global-catalog]]). Clients locate a nearby DC using site information, which is a physical/topological concept independent of the domain namespace ([[sites-and-subnets]]); that discovery relies on the DC-locator DNS SRV records registered by Net Logon ([[ad-dns-and-dc-locator]]).
 
 ## Concrete example
 

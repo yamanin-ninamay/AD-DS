@@ -13,6 +13,7 @@ related:
   - where-gpo-configuration-exists
   - default-vs-customized
   - evidence-source-map
+  - windows-laps
 refs:
   - title: "[MS-GPOD] Group Policy Application"
     author: "Microsoft Open Specifications"
@@ -43,7 +44,7 @@ refs:
 
 ## Overview
 
-A configuration source is an original datum written by some component before any precedence resolution, evaluation or observation. In an Active Directory Domain Services (AD DS) environment the relevant sources include directory attributes and descriptors, both halves of a Group Policy Object (GPO), local policy, direct edits, security templates and baselines, OS defaults, and the runtime material produced at logon. These are **source data** or **configured** values; [[effective-state]] is the result, and [[source-vs-result]] defines the full evidence vocabulary.
+A configuration source is an original datum written by some component before any precedence resolution, evaluation or observation. In an Active Directory Domain Services (AD DS) environment the relevant sources include directory attributes and descriptors, both halves of a Group Policy Object (GPO), local policy, direct edits, security templates and baselines, OS defaults, and the runtime material produced at logon. These are **source data** or **configured** values; [[effective-state]] is the result, and [[source-vs-result]] defines the full evidence vocabulary. A local Administrator password managed by [[windows-laps]] is one such directory source, stored on the computer object rather than authored locally.
 
 ## Source inventory
 

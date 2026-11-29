@@ -11,6 +11,7 @@ related:
   - user-rights
   - windows-auditing
   - authentication-fundamentals
+  - uac-and-token-filtering
 refs:
   - title: "Access Tokens"
     author: "Microsoft"
@@ -57,6 +58,8 @@ Authentication does not produce a single permanent identity. It produces a conte
 | Network | Returns an impersonation token that requires duplication to become primary; does not cache credentials |
 | Batch / Service | Used by scheduled jobs and services; corresponding logon rights apply |
 | New Credentials | Clones the current token with different outbound credentials; supported only by the WinNT50 provider |
+
+An administrator's interactive logon can create both a filtered standard-user token and an elevated token in the same session under UAC ([[uac-and-token-filtering]]).
 
 The New Credentials type cannot be used with a group Managed Service Account as of January 2023 [Microsoft Learn: LogonUserA — dwLogonType and Remarks](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-logonusera). This is version-dependent behavior and should be re-verified for the target platform.
 

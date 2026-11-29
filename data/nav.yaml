@@ -19,6 +19,9 @@ sections:
       - {slug: replication, title: "Replication", aliases: ["AD Replication", "USN", "KCC", "Replication Topology"]}
       - {slug: sysvol, title: "SYSVOL", aliases: ["SYSVOL share", "Group Policy Template storage"]}
       - {slug: ad-ds-and-entra-id, title: "AD DS and Entra ID", aliases: ["Azure AD", "Microsoft Entra ID", "Hybrid Identity", "Entra Connect"]}
+      - {slug: ad-dns-and-dc-locator, title: "AD-Integrated DNS and DC Location", aliases: ["AD DNS", "SRV records", "DC Locator", "_msdcs", "ForestDNSZones", "DomainDNSZones"]}
+      - {slug: rodc, title: "Read-Only Domain Controllers", aliases: ["RODC", "Filtered Replication", "Credential Caching", "PRP"]}
+      - {slug: functional-levels, title: "Functional Levels", aliases: ["Domain Functional Level", "Forest Functional Level", "DFL", "FFL"]}
 
   - id: directory
     title: Directory Data and Objects
@@ -59,6 +62,9 @@ sections:
       - {slug: windows-auditing, title: "Windows Auditing", aliases: ["Audit Policy", "Security Log", "Event Log"]}
       - {slug: security-settings-engine, title: "Security Settings Engine and Secedit.sdb", aliases: ["Security Settings Engine", "scecli", "Secedit.sdb", "Tattooing"]}
       - {slug: service-security-model, title: "Service Security Model", aliases: ["SCM Security", "Service SD", "Service Logon Right"]}
+      - {slug: windows-laps, title: "Windows LAPS", aliases: ["LAPS", "Local Administrator Password Solution", "msLAPS", "AdmPwd"]}
+      - {slug: uac-and-token-filtering, title: "UAC and Token Filtering", aliases: ["UAC", "User Account Control", "Filtered Token", "Admin Approval Mode"]}
+      - {slug: builtin-privileged-groups, title: "Built-in Privileged Groups and Protected Users", aliases: ["Protected Users", "Domain Admins", "Enterprise Admins", "Schema Admins", "Builtin Groups", "RID 500"]}
 
   - id: acls
     title: ACLs and Permissions

@@ -10,6 +10,8 @@ related:
   - directory-partitions
   - global-catalog
   - sysvol
+  - rodc
+  - ad-dns-and-dc-locator
 refs:
   - title: "Active Directory Replication Concepts"
     author: "Microsoft (robinharwood)"
@@ -45,7 +47,7 @@ Sites serve two distinct purposes. For **client service**, they let a client fin
 
 A **subnet** object maps IP network addresses to a site. A **site link** is an AD object representing a logical path with a uniform cost and transport, used by the KCC to build intersite replication connections — it is not necessarily the physical packet path, so redundant links are not required for efficiency. By default all site links are transitive ("bridged"); site link bridges express explicit transitivity when automatic bridging is disabled. A **bridgehead server** is a DC selected to carry intersite replication for a given directory partition.
 
-**Version-dependent behavior:** the bridgehead selection model changed in Windows Server 2008, when all DCs in a site hosting the same partition became candidates and the KCC began randomly distributing connections among them (by default only when connections are first created). SMTP intersite replication is deprecated and not recommended; RODCs introduced unidirectional replication and KCC load balancing enabled by default [Microsoft Learn: AD Replication Concepts](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts).
+**Version-dependent behavior:** the bridgehead selection model changed in Windows Server 2008, when all DCs in a site hosting the same partition became candidates and the KCC began randomly distributing connections among them (by default only when connections are first created). SMTP intersite replication is deprecated and not recommended; RODCs introduced unidirectional replication and KCC load balancing enabled by default [Microsoft Learn: AD Replication Concepts](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts). An [[rodc]] placed in a site pulls a filtered replica from a writable DC rather than accepting originating writes.
 
 ## Architecture / where the information resides
 
@@ -60,7 +62,7 @@ Site, subnet, `siteLink`, server and `nTDSDSA` (NTDS Settings) objects, plus the
 
 ## How it works
 
-Intrasite, writable DCs are arranged in a bidirectional ring with shortcuts in large sites; intersite, the topology is a layering of spanning trees computed over site links, costs, schedules and bridgeheads ([[replication]]). Clients use site membership to prefer a local DC, and sites without a local [[global-catalog]] can use universal group membership caching as a substitute. [[sysvol]] historically reused AD intrasite connections and schedules for FRS replication.
+Intrasite, writable DCs are arranged in a bidirectional ring with shortcuts in large sites; intersite, the topology is a layering of spanning trees computed over site links, costs, schedules and bridgeheads ([[replication]]). Clients use site membership to prefer a local DC, and sites without a local [[global-catalog]] can use universal group membership caching as a substitute. The site-aware DNS SRV records clients use for that discovery are registered by Net Logon ([[ad-dns-and-dc-locator]]). [[sysvol]] historically reused AD intrasite connections and schedules for FRS replication.
 
 ## Concrete example
 

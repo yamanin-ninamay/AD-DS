@@ -10,6 +10,7 @@ related:
   - ownership
   - permission-evaluation
   - organizational-units
+  - builtin-privileged-groups
 refs:
   - title: "Delegation of Control in AD DS"
     author: "Microsoft"
@@ -44,7 +45,7 @@ Delegation of control is the assignment of selected administrative tasks over a 
 
 ## Why this exists
 
-Membership in a privileged group such as Domain Admins is broad and forest-wide. Delegation supplies the finer-grained alternative: reset passwords in one OU, manage membership of a specific group, create and manage user objects in a department, or manage GPO links. The Delegation of Control Wizard presents common tasks and a custom task in which the administrator selects object types and individual permissions [Microsoft Learn: Delegation of Control in AD DS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/delegation-control-wizard). Crucially, delegation is evaluated by the same access-check engine as any other AD DS ACL, so it inherits all the caveats of token composition, ACE ordering, and protection flags.
+Membership in a privileged group such as Domain Admins is broad and domain-wide; Enterprise Admins is forest-wide. The built-in privileged groups and Protected Users are covered in [[builtin-privileged-groups]]. Delegation supplies the finer-grained alternative: reset passwords in one OU, manage membership of a specific group, create and manage user objects in a department, or manage GPO links. The Delegation of Control Wizard presents common tasks and a custom task in which the administrator selects object types and individual permissions [Microsoft Learn: Delegation of Control in AD DS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/delegation-control-wizard). Crucially, delegation is evaluated by the same access-check engine as any other AD DS ACL, so it inherits all the caveats of token composition, ACE ordering, and protection flags.
 
 ## Architecture and where the data lives
 

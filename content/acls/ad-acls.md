@@ -10,6 +10,7 @@ related:
   - permission-evaluation
   - file-folder-acls
   - inheritance
+  - windows-laps
 refs:
   - title: "How Access Control Works in Active Directory Domain Services"
     author: "Microsoft"
@@ -78,6 +79,7 @@ The diagram shows that the object's descriptor is the single configuration artif
 - **Versus group membership.** A group SID in a token matches an ACE; membership in AD does not itself grant anything. SID history and token attributes also affect matching — see [[security-tokens]] and [[sid-history]].
 - **Versus effective access.** An ACE is configured state; whether an operation succeeds is decided by [[permission-evaluation]] and observed through [[effective-permissions]].
 - **Inheritance and protection.** ACEs propagated from a parent container are inherited copies; protected objects block them — see [[inheritance]] and, for privileged principals, AdminSDHolder/SDProp [Microsoft Learn: Appendix C — Protected Accounts and Groups](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory).
+- **Attribute-level secrets.** AD ACLs also govern who may read a LAPS-managed local Administrator password stored on a computer object ([[windows-laps]]).
 
 ## Verification and defensive relevance
 

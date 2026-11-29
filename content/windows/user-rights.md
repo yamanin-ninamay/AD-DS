@@ -12,6 +12,7 @@ related:
   - windows-security-objects
   - service-accounts
   - local-security-policy
+  - uac-and-token-filtering
 refs:
   - title: "Configuring User Rights"
     author: "Microsoft TechNet Archive"
@@ -59,7 +60,7 @@ Each right has both a Group Policy display name and a constant name used in APIs
 
 ## How it works
 
-Rights granted through multiple groups are cumulative. A matching **Deny** logon right overrides allows coming from other groups; privileges do not have an equivalent Deny setting in User Rights Assignment [Microsoft Learn: Configuring User Rights — cumulative and Deny](https://learn.microsoft.com/en-us/previous-versions/tn-archive/dd277404(v=technet.10)). At logon, LSA copies the applicable rights into the [[security-tokens|token]]. A privileged operation then checks whether the privilege is both **held** and **enabled**; most privileges are disabled by default [Microsoft Learn: Privileges — privilege state](https://learn.microsoft.com/en-us/windows/win32/secauthz/privileges). A privilege shown by a policy export is therefore configured state, while `whoami /priv` shows runtime state [Microsoft Learn: whoami — /priv](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/whoami).
+Rights granted through multiple groups are cumulative. A matching **Deny** logon right overrides allows coming from other groups; privileges do not have an equivalent Deny setting in User Rights Assignment [Microsoft Learn: Configuring User Rights — cumulative and Deny](https://learn.microsoft.com/en-us/previous-versions/tn-archive/dd277404(v=technet.10)). At logon, LSA copies the applicable rights into the [[security-tokens|token]]. A privileged operation then checks whether the privilege is both **held** and **enabled**; most privileges are disabled by default [Microsoft Learn: Privileges — privilege state](https://learn.microsoft.com/en-us/windows/win32/secauthz/privileges). A privilege shown by a policy export is therefore configured state, while `whoami /priv` shows runtime state [Microsoft Learn: whoami — /priv](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/whoami). UAC Admin Approval Mode can issue a filtered token in which administrator SIDs are deny-only, so a grant in policy is not usable without elevation ([[uac-and-token-filtering]]).
 
 Some privileges override object ACLs in narrowly defined cases — examples include Take Ownership, Manage Auditing and Security Log, Backup, Restore, Debug and Bypass Traverse Checking [Microsoft Learn: Configuring User Rights — privileges overriding permissions](https://learn.microsoft.com/en-us/previous-versions/tn-archive/dd277404(v=technet.10)). These are exceptions to the normal rule that access is decided by the object's DACL ([[permission-evaluation]]).
 
