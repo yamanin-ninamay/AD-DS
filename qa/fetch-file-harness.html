@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>file protocol fetch probe</title>
+<pre id="out">pending</pre>
+<script>
+fetch('file:///tmp/opencode/adkb/site/assets/search-index.json')
+  .then(r => r.json().then(d => { document.getElementById('out').textContent = 'OK entries=' + d.length; }))
+  .catch(e => { document.getElementById('out').textContent = 'FETCH ERROR: ' + e; });
+</script>

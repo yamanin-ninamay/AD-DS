@@ -1,0 +1,257 @@
+title: Active Directory Internals & Security
+subtitle: A research-driven technical knowledge base
+sections:
+  - id: foundations
+    title: Foundations
+    order: 1
+    description: The architecture and data model of Active Directory Domain Services.
+    pages:
+      - {slug: ad-overview, title: "Active Directory Overview", aliases: ["AD", "AD DS", "Directory Service"]}
+      - {slug: windows-domain-architecture, title: "Windows Domain Architecture", aliases: ["Domain Architecture"]}
+      - {slug: forests-domains-trees, title: "Forests, Domains and Trees", aliases: ["Forest", "Domain", "Tree"]}
+      - {slug: organizational-units, title: "Organizational Units", aliases: ["OU", "OUs"]}
+      - {slug: domain-controllers, title: "Domain Controllers", aliases: ["DC", "Domain Controller"]}
+      - {slug: sites-and-subnets, title: "Sites and Subnets", aliases: ["AD Site", "Site"]}
+      - {slug: directory-partitions, title: "Directory Partitions", aliases: ["Naming Context", "NC", "Application Partition"]}
+      - {slug: global-catalog, title: "Global Catalog", aliases: ["GC", "Partial Attribute Set"]}
+      - {slug: fsmo-roles, title: "FSMO Roles", aliases: ["Operations Master", "Flexible Single Master Operations", "PDC Emulator", "RID Master", "Schema Master", "Domain Naming Master", "Infrastructure Master"]}
+      - {slug: ad-schema, title: "AD Schema", aliases: ["Schema", "Object Class", "Attribute Schema"]}
+      - {slug: replication, title: "Replication", aliases: ["AD Replication", "USN", "KCC", "Replication Topology"]}
+      - {slug: sysvol, title: "SYSVOL", aliases: ["SYSVOL share", "Group Policy Template storage"]}
+      - {slug: ad-ds-and-entra-id, title: "AD DS and Entra ID", aliases: ["Azure AD", "Microsoft Entra ID", "Hybrid Identity", "Entra Connect"]}
+
+  - id: directory
+    title: Directory Data and Objects
+    order: 2
+    description: What the directory contains and how it is named, queried and modeled.
+    pages:
+      - {slug: ad-objects, title: "AD Objects", aliases: ["Directory Object"]}
+      - {slug: attributes, title: "Attributes", aliases: ["AD Attribute", "Property"]}
+      - {slug: object-classes, title: "Object Classes", aliases: ["Class", "Structural Class", "Auxiliary Class"]}
+      - {slug: distinguished-names, title: "Distinguished Names", aliases: ["DN", "RDN", "canonicalName"]}
+      - {slug: ldap, title: "LDAP", aliases: ["Lightweight Directory Access Protocol", "LDAP bind", "LDAP URL"]}
+      - {slug: ldap-operations, title: "LDAP Queries and Operations", aliases: ["LDAP search", "LDAP filter", "Base DN", "Scope"]}
+      - {slug: security-principals, title: "Security Principals", aliases: ["Principal", "Account", "Special Identity"]}
+      - {slug: users, title: "Users", aliases: ["User Account", "userPrincipalName", "sAMAccountName"]}
+      - {slug: computers, title: "Computers", aliases: ["Computer Account", "machine account"]}
+      - {slug: groups, title: "Groups", aliases: ["Security Group", "Distribution Group"]}
+      - {slug: group-scope-and-membership, title: "Group Scope and Membership", aliases: ["Group Scope", "Global Group", "Domain Local Group", "Universal Group", "Nested Groups"]}
+      - {slug: directory-data-storage, title: "Directory Data Storage", aliases: ["NTDS.dit", "Extensible Storage Engine", "ESE", "Directory Database"]}
+      - {slug: ad-database-concepts, title: "AD Database Concepts", aliases: ["Database Table", "Data Store", "Database Record"]}
+      - {slug: service-accounts, title: "Service Accounts", aliases: ["Service Account"], canonicalRef: true}
+      - {slug: managed-service-accounts, title: "Managed Service Accounts", aliases: ["gMSA", "sMSA", "Group Managed Service Account"], canonicalRef: true}
+
+  - id: windows
+    title: Windows Security Architecture
+    order: 3
+    description: The Windows security subsystems that consume and enforce directory data.
+    pages:
+      - {slug: windows-security-architecture, title: "Windows Security Architecture", aliases: ["Windows security subsystem"]}
+      - {slug: sids, title: "SIDs", aliases: ["Security Identifier", "SID", "Well-known SID"]}
+      - {slug: security-tokens, title: "Security Tokens", aliases: ["Access Token", "Token", "Token composition"]}
+      - {slug: logon-sessions, title: "Logon Sessions", aliases: ["Logon Session", "Logon Type"]}
+      - {slug: lsass, title: "LSASS", aliases: ["Local Security Authority", "LSA", "lsass.exe"]}
+      - {slug: user-rights, title: "User Rights", aliases: ["User Rights Assignment", "Privilege", "Logon Right"]}
+      - {slug: security-policy, title: "Security Policy", aliases: ["Security Policy Database", "Local Security Policy"]}
+      - {slug: local-security-policy, title: "Local Security Policy", aliases: ["secpol.msc", "Local Policy"]}
+      - {slug: windows-security-objects, title: "Windows Security Objects", aliases: ["Securable Object", "Kernel Object Security"]}
+      - {slug: credential-architecture, title: "Credential Architecture", aliases: ["Credential Guard", "LSA Secrets", "Credential Storage"]}
+      - {slug: windows-auditing, title: "Windows Auditing", aliases: ["Audit Policy", "Security Log", "Event Log"]}
+      - {slug: security-settings-engine, title: "Security Settings Engine and Secedit.sdb", aliases: ["Security Settings Engine", "scecli", "Secedit.sdb", "Tattooing"]}
+      - {slug: service-security-model, title: "Service Security Model", aliases: ["SCM Security", "Service SD", "Service Logon Right"]}
+
+  - id: acls
+    title: ACLs and Permissions
+    order: 4
+    description: How access is described, stored, inherited and evaluated.
+    pages:
+      - {slug: acl-fundamentals, title: "ACL Fundamentals", aliases: ["Access Control List", "ACL"]}
+      - {slug: security-descriptors, title: "Security Descriptors", aliases: ["Security Descriptor", "SD", "SDDL"]}
+      - {slug: dacl, title: "DACL", aliases: ["Discretionary Access Control List"]}
+      - {slug: sacl, title: "SACL", aliases: ["System Access Control List", "Audit ACE"]}
+      - {slug: ace, title: "ACE", aliases: ["Access Control Entry"]}
+      - {slug: ace-types, title: "ACE Types", aliases: ["Access Allowed ACE", "Access Denied ACE", "Audit ACE", "Conditional ACE"]}
+      - {slug: access-masks, title: "Access Masks", aliases: ["Access Mask", "Access Rights", "RIGHTS", "Generic Mapping"]}
+      - {slug: generic-permissions, title: "Generic Permissions", aliases: ["GenericAll", "GenericRead", "GenericWrite", "GenericExecute"]}
+      - {slug: specific-permissions, title: "Specific Permissions", aliases: ["Specific Rights", "Standard Rights"]}
+      - {slug: object-specific-permissions, title: "Object-Specific Permissions", aliases: ["Object ACE", "Property Set", "Validated Write"]}
+      - {slug: guids-and-extended-rights, title: "GUIDs and Extended Rights", aliases: ["Extended Right", "schemaIDGUID", "rightsGUID", "ControlAccessRight"]}
+      - {slug: inheritance, title: "ACL Inheritance", aliases: ["ACL Inheritance", "Inheritance Flags", "Protected DACL"]}
+      - {slug: sid-history, title: "SID History", aliases: ["sIDHistory", "SID migration"]}
+      - {slug: ownership, title: "Ownership", aliases: ["Owner", "Owner Rights", "Take Ownership"]}
+      - {slug: effective-permissions, title: "Effective Permissions", aliases: ["Effective Access", "Effective Rights"]}
+      - {slug: ad-acls, title: "AD ACLs", aliases: ["Directory Object ACL", "DsACL", "DS ACL"]}
+      - {slug: file-folder-acls, title: "File and Folder ACLs", aliases: ["NTFS Permissions", "Filesystem ACL", "Share Permissions"]}
+      - {slug: registry-acls, title: "Registry ACLs", aliases: ["Registry Permissions", "Registry Key Security"]}
+      - {slug: service-acls, title: "Service ACLs", aliases: ["Service Permissions", "SCM Security Descriptor"]}
+      - {slug: ad-delegation, title: "AD Delegation", aliases: ["Delegation of Control", "Delegate Control"]}
+      - {slug: permission-evaluation, title: "Permission Evaluation", aliases: ["Access Check", "Access Check Algorithm"]}
+      - {slug: mandatory-integrity-control, title: "Mandatory Integrity Control (MIC)", aliases: ["MIC", "Integrity Level", "Mandatory Label"]}
+      - {slug: admin-sdholder-and-protected-objects, title: "AdminSDHolder and Protected Objects", aliases: ["AdminSDHolder", "SDProp", "adminCount", "Protected Objects"]}
+      - {slug: common-misconceptions, title: "Common Misconceptions", aliases: ["Permission Myths"]}
+
+  - id: gp
+    title: Group Policy
+    order: 5
+    description: From GPO creation and storage to client processing and resultant configuration.
+    pages:
+      - {slug: gp-fundamentals, title: "Group Policy Fundamentals", aliases: ["Group Policy", "GP"]}
+      - {slug: gp-architecture, title: "Group Policy Architecture", aliases: ["Group Policy Infrastructure"]}
+      - {slug: gpo-structure, title: "GPO Structure", aliases: ["Group Policy Object", "GPO"]}
+      - {slug: gpc, title: "GPC", aliases: ["Group Policy Container", "groupPolicyContainer"]}
+      - {slug: gpt, title: "GPT", aliases: ["Group Policy Template", "Group Policy Folder"]}
+      - {slug: gpo-storage, title: "GPO Storage", aliases: ["GPO Storage Model"]}
+      - {slug: gpo-links, title: "GPO Links", aliases: ["GPO Link", "gPLink"]}
+      - {slug: gpo-scope, title: "GPO Scope", aliases: ["Policy Scope"]}
+      - {slug: security-filtering, title: "Security Filtering", aliases: ["GPO Security Filtering", "gPOSec"]}
+      - {slug: wmi-filtering, title: "WMI Filtering", aliases: ["WMI Filter", "WQL Filter"]}
+      - {slug: gp-inheritance, title: "GPO Inheritance", aliases: ["GPO Inheritance"]}
+      - {slug: link-order, title: "Link Order", aliases: ["GPO Precedence", "Link Priority"]}
+      - {slug: enforced-gpos, title: "Enforced GPOs", aliases: ["No Override", "Enforced Link"]}
+      - {slug: block-inheritance, title: "Block Inheritance", aliases: ["Block Policy Inheritance"]}
+      - {slug: lsdou, title: "LSDOU", aliases: ["Local Site Domain OU", "Group Policy Processing Order"]}
+      - {slug: loopback-processing, title: "Loopback Processing", aliases: ["Loopback", "Replace Mode", "Merge Mode"]}
+      - {slug: computer-configuration, title: "Computer Configuration", aliases: ["Computer Policy"]}
+      - {slug: user-configuration, title: "User Configuration", aliases: ["User Policy"]}
+      - {slug: client-side-extensions, title: "Client-Side Extensions", aliases: ["CSE", "Group Policy Extension"]}
+      - {slug: gp-processing, title: "Group Policy Processing", aliases: ["Policy Processing", "GPO Application"]}
+      - {slug: registry-policy-and-admx, title: "Registry Policy, ADMX and the Central Store", aliases: ["registry.pol", "ADMX", "ADML", "Central Store"]}
+      - {slug: policy-refresh, title: "Policy Refresh", aliases: ["Background Refresh", "gpupdate"]}
+      - {slug: rsop, title: "RSoP", aliases: ["Resultant Set of Policy", "Resultant Set of Policy"]}
+      - {slug: gp-results, title: "Group Policy Results", aliases: ["GPResults", "Actual Policy Report"]}
+      - {slug: gp-modeling, title: "Group Policy Modeling", aliases: ["Policy Modeling", "Simulation"]}
+      - {slug: gp-troubleshooting, title: "Group Policy Troubleshooting", aliases: ["Group Policy Troubleshooting", "GP Troubleshooting"]}
+      - {slug: policy-vs-preference, title: "Policy vs Preference", aliases: ["GPP", "Group Policy Preferences"]}
+      - {slug: gpos-and-windows-security, title: "GPOs and Windows Security", aliases: ["Security Settings GPO"]}
+      - {slug: gpos-and-effective-configuration, title: "GPOs and Effective Configuration", aliases: ["Configured vs Effective Policy"]}
+
+  - id: auth
+    title: Authentication and Identity
+    order: 6
+    description: Proving identity, establishing context and traversing trust boundaries.
+    pages:
+      - {slug: authentication-fundamentals, title: "Authentication Fundamentals", aliases: ["Authentication"]}
+      - {slug: kerberos-architecture, title: "Kerberos Architecture", aliases: ["Kerberos", "KDC", "AS", "TGS"]}
+      - {slug: kerberos-tickets, title: "Kerberos Tickets", aliases: ["TGT", "Service Ticket", "PAC"]}
+      - {slug: service-principal-names, title: "Service Principal Names", aliases: ["SPN", "SPNs"]}
+      - {slug: ntlm, title: "NTLM", aliases: ["NTLMv2", "Challenge Response"]}
+      - {slug: ldap-authentication, title: "LDAP Authentication", aliases: ["LDAP Bind", "Simple Bind", "SASL"]}
+      - {slug: authentication-vs-authorization, title: "Authentication versus Authorization", aliases: ["AuthN vs AuthZ"]}
+      - {slug: delegation, title: "Delegation", aliases: ["Kerberos Delegation", "Unconstrained Delegation", "Constrained Delegation", "RBCD"]}
+      - {slug: trust-relationships, title: "Trust Relationships", aliases: ["AD Trust", "Trust"]}
+      - {slug: domain-trusts, title: "Domain Trusts", aliases: ["Domain Trust"]}
+      - {slug: forest-trusts, title: "Forest Trusts", aliases: ["Forest Trust"]}
+      - {slug: trust-direction, title: "Trust Direction", aliases: ["One-way Trust", "Two-way Trust", "Transitive Trust"]}
+      - {slug: service-accounts, title: "Service Accounts", aliases: ["Service Account"], canonicalRef: true}
+      - {slug: managed-service-accounts, title: "Managed Service Accounts", aliases: ["gMSA", "sMSA"], canonicalRef: true}
+      - {slug: identity-lifecycle, title: "Identity Lifecycle", aliases: ["Identity Lifecycle", "Account Provisioning", "UPN"]}
+      - {slug: identity-resolution, title: "Identity Resolution", aliases: ["Identity Resolution", "UPN resolution", "Name Resolution"]}
+      - {slug: sid-filtering-and-trust-hardening, title: "SID Filtering and Trust Hardening", aliases: ["SID Filtering", "Trust Hardening", "Name Suffix Routing"]}
+      - {slug: ad-certificate-services, title: "AD Certificate Services (AD CS)", aliases: ["AD CS", "PKI", "Active Directory Certificate Services"]}
+      - {slug: certificate-templates, title: "Certificate Templates", aliases: ["Certificate Template", "Enrollment Rights"]}
+      - {slug: enterprise-ca-and-ntauth, title: "Enterprise CA and NT Auth Store", aliases: ["NTAuth", "Enterprise CA", "Certificate Authority"]}
+
+  - id: eval
+    title: Permissions, Configuration and Evaluation
+    order: 7
+    description: The interconnection hub — sources, precedence, evaluation and effective state.
+    pages:
+      - {slug: where-permissions-exist, title: "Where Permissions Exist", aliases: ["Permission Locations"]}
+      - {slug: where-windows-security-settings-exist, title: "Where Windows Security Settings Exist", aliases: ["Windows Security Settings"]}
+      - {slug: where-ad-permissions-exist, title: "Where AD Permissions Exist", aliases: ["AD Permission Storage"]}
+      - {slug: where-gpo-configuration-exists, title: "Where GPO Configuration Exists", aliases: ["GPO Config Location"]}
+      - {slug: where-windows-configuration-exists, title: "Where Windows Configuration Exists", aliases: ["Windows Config Location"]}
+      - {slug: configuration-sources, title: "Configuration Sources", aliases: ["Config Source"]}
+      - {slug: effective-state, title: "Effective State", aliases: ["Effective Configuration", "Actual State"]}
+      - {slug: configuration-precedence, title: "Configuration Precedence", aliases: ["Precedence", "Order of Precedence"]}
+      - {slug: source-vs-result, title: "Source versus Result", aliases: ["Data Source vs Calculated Result", "Raw vs Derived"]}
+      - {slug: policy-evaluation, title: "Policy Evaluation", aliases: ["GPO Evaluation"]}
+      - {slug: group-membership-resolution, title: "Group Membership Resolution", aliases: ["Membership Resolution", "Token Group Expansion"]}
+      - {slug: configuration-conflicts, title: "Configuration Conflicts", aliases: ["Policy Conflict", "Config Conflict"]}
+      - {slug: inheritance-and-scope, title: "Inheritance and Scope", aliases: ["Scope and Inheritance"]}
+      - {slug: direct-vs-policy-configuration, title: "Direct vs Policy Configuration", aliases: ["Direct Config", "Policy Config"]}
+      - {slug: default-vs-customized, title: "Default vs Customized Configuration", aliases: ["Default Behavior", "Customized Config"]}
+      - {slug: evidence-and-verification, title: "Evidence and Verification", aliases: ["Verification Methodology"]}
+      - {slug: configuration-drift, title: "Configuration Drift", aliases: ["Drift"]}
+      - {slug: troubleshooting-evaluation, title: "Evaluation Troubleshooting", aliases: ["Evaluation Troubleshooting"]}
+
+  - id: bh
+    title: BloodHound and AD Visibility
+    order: 8
+    description: What a graph tool collects, models, infers and cannot represent.
+    pages:
+      - {slug: bh-architecture, title: "BloodHound Architecture", aliases: ["BloodHound"]}
+      - {slug: bh-editions, title: "Editions and Versions", aliases: ["BloodHound CE", "BloodHound Community Edition", "BloodHound Legacy"]}
+      - {slug: collectors, title: "Collectors", aliases: ["SharpHound", "AzureHound"]}
+      - {slug: data-collection, title: "Data Collection", aliases: ["Collection Methods"]}
+      - {slug: ldap-collection, title: "LDAP Collection", aliases: ["LDAP Collection Method"]}
+      - {slug: directory-collection, title: "Directory Collection", aliases: ["Object Collection"]}
+      - {slug: acl-collection, title: "ACL Collection", aliases: ["BloodHound ACL Collection"]}
+      - {slug: group-membership-collection, title: "Group Membership Collection", aliases: ["Membership Collection"]}
+      - {slug: trust-collection, title: "Trust Collection", aliases: ["BloodHound Trust Collection"]}
+      - {slug: computer-collection, title: "Computer Collection", aliases: ["Computer Object Collection"]}
+      - {slug: sessions-and-local-groups, title: "Sessions and Local Groups", aliases: ["Session Collection", "Local Group Collection", "Logged On"]}
+      - {slug: gpo-related-data, title: "GPO-Related Data", aliases: ["BloodHound GPO Limitation"]}
+      - {slug: collection-scope, title: "Collection Scope", aliases: ["Collection Dependencies", "Scope"]}
+      - {slug: collection-output, title: "Collector Output", aliases: ["SharpHound JSON", "ZIP output"]}
+      - {slug: data-processing, title: "Data Processing", aliases: ["Ingestion", "Data Ingestion"]}
+      - {slug: graph-modeling, title: "Graph Modeling", aliases: ["Graph Model"]}
+      - {slug: nodes, title: "Nodes", aliases: ["Graph Nodes"]}
+      - {slug: edges, title: "Edges", aliases: ["Graph Edges", "Relationships"]}
+      - {slug: graph-relationships, title: "Graph Relationships", aliases: ["Edge Types", "Relationship Model"]}
+      - {slug: analysis, title: "Analysis", aliases: ["Graph Analysis"]}
+      - {slug: path-models, title: "Path Models", aliases: ["Attack Paths", "Shortest Path"]}
+      - {slug: data-limitations, title: "Data Limitations", aliases: ["Collection Limitations"]}
+      - {slug: what-bh-does-not-represent, title: "What BloodHound Does Not Represent", aliases: ["Blind Spots", "BloodHound Limitations"]}
+      - {slug: bh-vs-effective-state, title: "BloodHound vs Effective State", aliases: ["Graph vs Reality"]}
+      - {slug: bh-vs-admin-tools, title: "BloodHound vs Administrative Tools", aliases: ["Tool Comparison"]}
+      - {slug: data-interpretation, title: "Data Interpretation", aliases: ["Interpreting Graph Data"]}
+      - {slug: defensive-use, title: "Defensive Use", aliases: ["BloodHound for Defense"]}
+
+  - id: defend
+    title: Defensive Auditing and Verification
+    order: 9
+    description: Evidence-driven methods to determine what is actually configured.
+    pages:
+      - {slug: ad-security-auditing, title: "AD Security Auditing", aliases: ["AD Audit"]}
+      - {slug: acl-auditing, title: "ACL Auditing", aliases: ["Permission Audit"]}
+      - {slug: delegation-auditing, title: "Delegation Auditing", aliases: ["Delegation Review"]}
+      - {slug: group-membership-auditing, title: "Group Membership Auditing", aliases: ["Membership Review"]}
+      - {slug: gpo-auditing, title: "GPO Auditing", aliases: ["Policy Audit"]}
+      - {slug: trust-auditing, title: "Trust Auditing", aliases: ["Trust Review"]}
+      - {slug: configuration-verification, title: "Configuration Verification", aliases: ["Config Verification"]}
+      - {slug: effective-state-verification, title: "Effective State Verification", aliases: ["Effective State Check"]}
+      - {slug: rsop-and-policy-results, title: "RSoP and Policy Results", aliases: ["Policy Result Verification"]}
+      - {slug: security-event-logs, title: "Security Event Logs", aliases: ["Event Log"]}
+      - {slug: windows-audit-policies, title: "Windows Audit Policies", aliases: ["Advanced Audit Policy"]}
+      - {slug: configuration-drift-audit, title: "Configuration Drift Auditing", aliases: ["Drift Audit"]}
+      - {slug: security-baselines, title: "Security Baselines", aliases: ["Security Compliance Toolkit", "CIS Benchmark"]}
+      - {slug: common-investigation-errors, title: "Common Investigation Errors", aliases: ["Investigation Mistakes"]}
+      - {slug: evidence-sources-and-reliability, title: "Evidence Sources and Reliability", aliases: ["Evidence Reliability"]}
+      - {slug: evidence-source-map, title: "Evidence Source Map", aliases: ["Question-to-Evidence Map"]}
+
+  - id: tools
+    title: Tools and Evidence Sources
+    order: 10
+    description: Interfaces and their layer, data access, output type and limitations.
+    pages:
+      - {slug: aduc, title: "Active Directory Users and Computers", aliases: ["ADUC", "dsa.msc"]}
+      - {slug: adac, title: "Active Directory Administrative Center", aliases: ["ADAC"]}
+      - {slug: adsi-edit, title: "ADSI Edit", aliases: ["adsiedit.msc"]}
+      - {slug: gpmc, title: "Group Policy Management Console", aliases: ["GPMC", "gpmc.msc"]}
+      - {slug: rsat, title: "RSAT", aliases: ["Remote Server Administration Tools"]}
+      - {slug: powershell-ad, title: "PowerShell AD Tooling", aliases: ["ActiveDirectory Module", "Get-ADUser", "AD PowerShell"]}
+      - {slug: security-policy-interfaces, title: "Security Policy Interfaces", aliases: ["secpol.msc", "Local Security Policy Tool"]}
+      - {slug: gp-results-tool, title: "Group Policy Results (tool)", aliases: ["gpresult", "GP Results tool"], canonicalRef: true}
+      - {slug: gp-modeling-tool, title: "Group Policy Modeling (tool)", aliases: ["Policy Modeling Tool"], canonicalRef: true}
+      - {slug: bloodhound-tool, title: "BloodHound (tool)", aliases: ["BloodHound UI"], canonicalRef: true}
+      - {slug: sharphound-tool, title: "SharpHound (tool)", aliases: ["SharpHound Collector"], canonicalRef: true}
+      - {slug: microsoft-diagnostic-tools, title: "Microsoft Diagnostic Tools", aliases: ["dcdiag", "repadmin", "whoami", "secedit"]}
+      - {slug: ad-database-inspection, title: "AD Database Inspection", aliases: ["NTDS.dit inspection", "Directory Database Tools"]}
+
+utilities:
+  - {slug: index, title: "Active Directory Internals & Security", aliases: ["Home", "AD knowledge base", "AD internals"]}
+  - {slug: glossary, title: "Glossary", aliases: ["Terms", "Acronyms", "Definitions"]}
+  - {slug: references, title: "All References", aliases: ["Sources", "Bibliography"]}
+  - {slug: about, title: "About / Methodology", aliases: ["Methodology", "Scope", "How this site is built"]}
+  - {slug: diagram-index, title: "Diagram Index", aliases: ["Diagrams", "Visual Explanations"]}

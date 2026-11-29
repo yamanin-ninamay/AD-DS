@@ -1,0 +1,374 @@
+# Central glossary. `page` is the canonical internal slug; empty means no dedicated page yet.
+terms:
+  - term: ACL
+    aliases: [Access Control List]
+    definition: "An ordered list of Access Control Entries (ACEs) attached to a securable object. Two kinds exist on most securable objects: a DACL (authorization) and a SACL (auditing)."
+    page: acl-fundamentals
+  - term: ACE
+    aliases: [Access Control Entry]
+    definition: "A single entry in an ACL that grants or denies rights to a security principal, or specifies auditing, using a SID, an access mask, flags and (for AD) GUIDs."
+    page: ace
+  - term: DACL
+    aliases: [Discretionary Access Control List]
+    definition: "The ACL that controls which principals are allowed or denied which access rights on an object. A NULL DACL allows everyone; an empty DACL denies everyone."
+    page: dacl
+  - term: SACL
+    aliases: [System Access Control List]
+    definition: "The ACL that controls which access attempts are audited, generating security events when audit policy is enabled."
+    page: sacl
+  - term: Security Descriptor
+    aliases: [SD, SDDL]
+    definition: "The data structure attached to a securable object containing its owner, primary group, DACL and SACL plus control flags. Often serialized as SDDL (Security Descriptor Definition Language)."
+    page: security-descriptors
+  - term: SID
+    aliases: [Security Identifier]
+    definition: "A unique, immutable identifier assigned to a security principal or identity; used inside tokens and ACEs instead of names."
+    page: sids
+  - term: SID History
+    aliases: [sIDHistory]
+    definition: "An attribute holding former SIDs of a migrated principal, enabling continued access to resources ACLed with the old SID."
+    page: sid-history
+  - term: Security Principal
+    aliases: [Principal]
+    definition: "An entity (user, group, computer, service account or special identity) that can appear in an ACL and be authenticated and authorized."
+    page: security-principals
+  - term: Security Token
+    aliases: [Access Token, Token]
+    definition: "An object created at logon describing a security context: user SID, SIDs of groups and special identities, privileges and integrity level; used for access checks."
+    page: security-tokens
+  - term: Access Mask
+    aliases: [Access Rights]
+    definition: "A 32-bit value in an ACE encoding the specific, standard and generic rights that the ACE allows, denies or audits."
+    page: access-masks
+  - term: Generic Permissions
+    aliases: [GenericAll, GenericWrite, GenericRead]
+    definition: "High-level right groupings (GenericAll/Read/Write/Execute) mapped to specific rights by the object's generic mapping at evaluation time."
+    page: generic-permissions
+  - term: Extended Right
+    aliases: [ControlAccessRight, rightsGUID]
+    definition: "A specialized AD operation (e.g. Reset Password,DS-Replication-Get-Changes) identified by a rightsGUID and usable in object-specific ACEs."
+    page: guids-and-extended-rights
+  - term: schemaIDGUID
+    aliases: [Attribute GUID, Class GUID]
+    definition: "The GUID in the schema that uniquely identifies an attribute or object class; used by object-specific ACEs to scope rights to a class or attribute."
+    page: guids-and-extended-rights
+  - term: Inheritance
+    aliases: [ACL Inheritance, Inheritance Flags]
+    definition: "The propagation of ACEs from a parent object to children according to flags (OBJECT_INHERIT_ACE, CONTAINER_INHERIT_ACE, NO_PROPAGATE_INHERIT_ACE, INHERIT_ONLY_ACE)."
+    page: inheritance
+  - term: Owner
+    aliases: [Ownership]
+    definition: "The security principal that owns an object; the owner can modify the DACL and can always read the object's security descriptor."
+    page: ownership
+  - term: Effective Permissions
+    aliases: [Effective Access]
+    definition: "The access a specific principal actually has after evaluating all applicable ACEs, group membership, inheritance and ownership — not merely explicitly configured ACEs."
+    page: effective-permissions
+  - term: Delegation of Control
+    aliases: [AD Delegation, Delegate Control]
+    definition: "Granting a principal limited administrative rights over an OU or object subtree, typically via ACEs on the directory object."
+    page: ad-delegation
+  - term: Permission Evaluation
+    aliases: [Access Check]
+    definition: "The algorithm that combines a token, an object's security descriptor and requested rights to decide allow or deny."
+    page: permission-evaluation
+  - term: GPO
+    aliases: [Group Policy Object]
+    definition: "A virtual container of configuration settings applied to users and computers according to scope and processing rules; stored as GPC plus GPT."
+    page: gpo-structure
+  - term: GPC
+    aliases: [Group Policy Container]
+    definition: "The LDAP object (class groupPolicyContainer) holding GPO metadata, version, links-related properties and extension registration."
+    page: gpc
+  - term: GPT
+    aliases: [Group Policy Template]
+    definition: "The filesystem folder in SYSVOL holding the GPO's actual settings files (ADMX/ADML-backed registry.pol, scripts, security settings)."
+    page: gpt
+  - term: SYSVOL
+    aliases: [SYSVOL Share]
+    definition: "A domain-shared folder replicated among domain controllers containing logon scripts, GPTs and other domain-wide files."
+    page: sysvol
+  - term: GPO Link
+    aliases: [gPLink]
+    definition: "The association between a GPO and a site, domain or OU; link order, enforcement and filtering determine whether its settings apply."
+    page: gpo-links
+  - term: Security Filtering
+    aliases: [gPOSec]
+    definition: "Restricting a GPO's application to principals that have Apply group policy and Read rights on the GPC, or to a WMI filter."
+    page: security-filtering
+  - term: WMI Filtering
+    aliases: [WMI Filter]
+    definition: "A WQL query attached to a GPO that must evaluate true on the client for the GPO to be processed."
+    page: wmi-filtering
+  - term: LSDOU
+    aliases: [Local Site Domain OU]
+    definition: "The processing order for GPOs: Local, Site, Domain, Organizational Unit (then child OUs), with last-applied settings generally winning."
+    page: lsdou
+  - term: Loopback Processing
+    aliases: [Loopback]
+    definition: "A Group Policy setting causing user configuration from computer-side GPOs to be applied to users logging onto a specific computer, in merge or replace mode."
+    page: loopback-processing
+  - term: CSE
+    aliases: [Client-Side Extension]
+    definition: "A client component that processes a specific Group Policy extension area (e.g. Security Settings, Registry, Scripts)."
+    page: client-side-extensions
+  - term: RSoP
+    aliases: [Resultant Set of Policy]
+    definition: "The result of evaluating which policy settings apply; reported for an actual user/computer (Results) or simulated (Modeling)."
+    page: rsop
+  - term: Group Policy Results
+    aliases: [gpresult]
+    definition: "An RSoP mode that reports policy actually applied to a user/computer based on observed data from the target."
+    page: gp-results
+  - term: Group Policy Modeling
+    aliases: [Policy Modeling]
+    definition: "An RSoP mode that simulates policy for hypothetical user/computer/placement using DC-side data."
+    page: gp-modeling
+  - term: GPP
+    aliases: [Group Policy Preferences]
+    definition: "Preference settings that apply once and do not re-apply like policy, distinct from managed policy settings."
+    page: policy-vs-preference
+  - term: OU
+    aliases: [Organizational Unit]
+    definition: "An AD container used to organize objects and to delegate administration and link GPOs."
+    page: organizational-units
+  - term: LDAP
+    aliases: [Lightweight Directory Access Protocol]
+    definition: "The protocol used to query and modify directory data over the network, e.g. binds, searches and updates against AD."
+    page: ldap
+  - term: DN
+    aliases: [Distinguished Name]
+    definition: "The unambiguous path identifying an AD object, built from relative distinguished names up to the naming context."
+    page: distinguished-names
+  - term: Object Class
+    aliases: [Class]
+    definition: "A schema definition describing which attributes an object may or must contain and its structural/auxiliary/abstract category."
+    page: object-classes
+  - term: Naming Context
+    aliases: [NC, Directory Partition]
+    definition: "A subtree of the directory replicated as a unit (domain, configuration, schema or application partition)."
+    page: directory-partitions
+  - term: Global Catalog
+    aliases: [GC]
+    definition: "A domain controller role holding a partial replica of every object in the forest, used for forest-wide searches and logon."
+    page: global-catalog
+  - term: FSMO
+    aliases: [Operations Master, Flexible Single Master Operations]
+    definition: "Five roles assigned to DCs for operations that cannot safely be performed by multiple DCs simultaneously."
+    page: fsmo-roles
+  - term: Replication
+    aliases: [AD Replication]
+    definition: "The process by which domain controllers synchronize directory changes using USNs and a topology generated by the KCC."
+    page: replication
+  - term: Kerberos
+    aliases: []
+    definition: "A ticket-based authentication protocol using a KDC, TGTs and service tickets; the default AD authentication protocol."
+    page: kerberos-architecture
+  - term: TGT
+    aliases: [Ticket Granting Ticket]
+    definition: "The Kerberos ticket issued by the AS that a client presents to the TGS to obtain service tickets."
+    page: kerberos-tickets
+  - term: SPN
+    aliases: [Service Principal Name]
+    definition: "A name registered on an account that maps a service instance to a service account, required for Kerberos service ticket requests."
+    page: service-principal-names
+  - term: NTLM
+    aliases: [NTLMv2]
+    definition: "A legacy challenge-response authentication protocol used when Kerberos is unavailable or explicitly selected."
+    page: ntlm
+  - term: PAC
+    aliases: [Privilege Attribute Certificate]
+    definition: "The Kerberos data structure carrying a principal's SIDs and group membership used by the service to build a token."
+    page: kerberos-tickets
+  - term: Delegation
+    aliases: [Kerberos Delegation]
+    definition: "Allowing a service to authenticate to another service as a client, via unconstrained, constrained or resource-based constrained models."
+    page: delegation
+  - term: Trust
+    aliases: [AD Trust]
+    definition: "A relationship between domains/forests that allows authentication and authorization to cross boundaries, with direction and transitivity attributes."
+    page: trust-relationships
+  - term: gMSA
+    aliases: [Group Managed Service Account, Managed Service Account]
+    definition: "A managed account whose password is maintained by AD and retrieved by authorized hosts, used to run services."
+    page: managed-service-accounts
+  - term: UPN
+    aliases: [User Principal Name]
+    definition: "An internet-style login name (user@domain) stored in userPrincipalName, used for interactive logon."
+    page: users
+  - term: Logon Session
+    aliases: []
+    definition: "A period during which a security context exists after authentication, represented by a logon session with an associated token."
+    page: logon-sessions
+  - term: LSASS
+    aliases: [Local Security Authority, LSA]
+    definition: "The Windows process that enforces local security policy, authenticates users and constructs tokens."
+    page: lsass
+  - term: User Right
+    aliases: [Privilege, Logon Right]
+    definition: "A system-wide capability (e.g. log on locally, back up files) assigned to principals via security policy, distinct from object ACL rights."
+    page: user-rights
+  - term: Security Policy
+    aliases: [Security Policy Database]
+    definition: "The local database of security settings (user rights, audit policy, security options) applied at the machine level."
+    page: security-policy
+  - term: BloodHound
+    aliases: [BH, BloodHound CE]
+    definition: "A graph-based tool that ingests collected AD data and models principals, ACLs and relationships to expose paths to high-value targets."
+    page: bh-architecture
+  - term: SharpHound
+    aliases: [Collector]
+    definition: "The official BloodHound collector for Windows/AD that gathers directory, ACL, session, local group and related data into JSON files."
+    page: collectors
+  - term: Edge
+    aliases: [Graph Edge, Relationship]
+    definition: "In BloodHound, a modeled relationship between nodes derived from collected data (e.g. MemberOf, HasSession, GenericAll)."
+    page: edges
+  - term: Node
+    aliases: [Graph Node]
+    definition: "In BloodHound, an entity such as a user, computer, group, domain, GPO or OU represented as a graph vertex."
+    page: nodes
+  - term: Effective State
+    aliases: [Actual Configuration]
+    definition: "The configuration actually in force on a system after all sources, precedence and evaluation are applied — distinct from configured intent."
+    page: effective-state
+  - term: Configuration Drift
+    aliases: [Drift]
+    definition: "Divergence between intended/expected configuration and the observed effective state over time."
+    page: configuration-drift
+  - term: Default Configuration
+    aliases: [Default Behavior]
+    definition: "Behavior that occurs without explicit customization; must be verified because environments commonly override defaults."
+    page: default-vs-customized
+  - term: AD DS
+    aliases: [Active Directory Domain Services]
+    definition: "The Windows Server directory service storing objects in a replicated, LDAP-accessible database on domain controllers."
+    page: ad-overview
+  - term: Entra ID
+    aliases: [Microsoft Entra ID, Azure AD]
+    definition: "Microsoft's cloud identity service; related to but architecturally distinct from on-premises AD DS."
+    page: ad-ds-and-entra-id
+  - term: RSAT
+    aliases: [Remote Server Administration Tools]
+    definition: "A set of tools for managing Windows Server roles and features, including AD and Group Policy consoles, from a client."
+    page: rsat
+  - term: ADSI Edit
+    aliases: [adsiedit.msc]
+    definition: "A low-level editor for viewing and modifying AD objects and attributes, including security descriptors."
+    page: adsi-edit
+  - term: GPMC
+    aliases: [Group Policy Management Console]
+    definition: "The console for managing GPOs, links, filtering and for running Group Policy Results and Modeling reports."
+    page: gpmc
+  - term: secedit
+    aliases: []
+    definition: "A command-line tool to configure and analyze local security policy, exporting/importing security templates."
+    page: microsoft-diagnostic-tools
+  - term: ESE
+    aliases: [Extensible Storage Engine, NTDS.dit]
+    definition: "The database engine underlying the AD directory store (NTDS.dit)."
+    page: directory-data-storage
+  - term: Authentication
+    aliases: [AuthN]
+    definition: "The process of proving an identity, distinct from authorization which decides what the authenticated identity may access."
+    page: authentication-fundamentals
+  - term: Authorization
+    aliases: [AuthZ]
+    definition: "The process of deciding whether a security context may perform an operation, evaluated from tokens and security descriptors."
+    page: authentication-vs-authorization
+  - term: Source data
+    aliases: [Raw data]
+    definition: "The original datum as stored by its owning component, before any evaluation, calculation or modeling."
+    page: source-vs-result
+  - term: Derived
+    aliases: []
+    definition: "A value produced from source data by a documented transformation, but not an evaluation of a security decision."
+    page: source-vs-result
+  - term: Calculated
+    aliases: []
+    definition: "A result computed from inputs by an evaluation algorithm, such as effective access from a token and DACL."
+    page: source-vs-result
+  - term: Observed
+    aliases: []
+    definition: "Evidence collected from a system at a point in time, such as an RSoP Results report or an event log entry."
+    page: evidence-sources-and-reliability
+  - term: Inferred
+    aliases: []
+    definition: "A conclusion suggested by collected data but not directly asserted by the source."
+    page: data-interpretation
+  - term: Modeled
+    aliases: []
+    definition: "A representation produced by a tool's data model, such as a BloodHound edge, distinct from the underlying configuration."
+    page: graph-modeling
+  - term: Post-processing
+    aliases: []
+    definition: "Analysis performed after ingestion that creates or modifies graph relationships without re-collecting source data."
+    page: data-processing
+  - term: Composite edge
+    aliases: []
+    definition: "A BloodHound relationship assembled from multiple underlying collected facts rather than representing one direct collection result."
+    page: graph-relationships
+  - term: HasSession
+    aliases: []
+    definition: "A BloodHound edge modeling that a user session was observed on a computer at collection time; it has temporal limitations."
+    page: sessions-and-local-groups
+  - term: SOM
+    aliases: [Scope of Management]
+    definition: "The site, domain or OU to which a GPO is linked; the gPLink attribute is stored on the SOM object."
+    page: gpo-links
+  - term: ADMX
+    aliases: [ADML, Administrative Template]
+    definition: "Authoring metadata defining registry-based policy settings; it is not itself applied configuration."
+    page: registry-policy-and-admx
+  - term: registry.pol
+    aliases: []
+    definition: "The binary file in SYSVOL holding registry policy values that a client-side extension applies to the registry."
+    page: registry-policy-and-admx
+  - term: Tattooing
+    aliases: []
+    definition: "Persistence of a previously applied policy setting in the registry after the GPO no longer applies."
+    page: security-settings-engine
+  - term: Secedit.sdb
+    aliases: [Security Database]
+    definition: "The local security database used by the security settings engine to track applied security configuration."
+    page: security-settings-engine
+  - term: nTSecurityDescriptor
+    aliases: []
+    definition: "The AD attribute holding an object's security descriptor."
+    page: ad-acls
+  - term: SID filtering
+    aliases: []
+    definition: "Trust-boundary behavior limiting which SIDs are accepted across a trust, affecting SID history and cross-forest authorization."
+    page: sid-filtering-and-trust-hardening
+  - term: dMSA
+    aliases: [Delegated Managed Service Account]
+    definition: "A managed service account model introduced in newer Windows versions; version-dependent and described on the service account page."
+    page: service-accounts
+  - term: Virtual account
+    aliases: []
+    definition: "A locally managed, non-domain account used by certain services with a managed password."
+    page: service-security-model
+  - term: AD CS
+    aliases: [Active Directory Certificate Services, Certificate Authority]
+    definition: "The AD role providing PKI services; certificate templates and CA trust have both AD and local registry configuration sources."
+    page: ad-certificate-services
+  - term: Certificate template
+    aliases: []
+    definition: "An AD object defining certificate properties and enrollment rights, with security descriptor controlling who may enroll."
+    page: certificate-templates
+  - term: NT Auth store
+    aliases: [NTAuth]
+    definition: "The configuration-naming-context container listing enterprise CAs trusted for user authentication and certificate mapping."
+    page: enterprise-ca-and-ntauth
+  - term: Identity resolution
+    aliases: []
+    definition: "The process by which a presented identifier (UPN, sAMAccountName, SID, GUID, DN or SPN) is mapped to an account object."
+    page: identity-resolution
+  - term: AdminSDHolder
+    aliases: [SDProp, Protected Objects]
+    definition: "A template object and background process that periodically resets security descriptors on protected privileged objects."
+    page: admin-sdholder-and-protected-objects
+  - term: Integrity level
+    aliases: [Mandatory Label]
+    definition: "A mandatory integrity SID in the token evaluated before the DACL under Mandatory Integrity Control."
+    page: mandatory-integrity-control

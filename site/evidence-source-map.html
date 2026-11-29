@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence Source Map — Active Directory Internals &amp; Security</title>
+<meta name="description" content="A hub mapping each investigative question type to the evidence source that can answer it, the layer that source reveals, and the limitation that prevents a single observation from being conclusive.">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/mermaid.min.js" defer></script>
+<script src="assets/search-index.js" defer></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body data-slug="evidence-source-map">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <a class="brand" href="index.html"><span class="brand-mark">AD</span> <span class="brand-text">Active Directory Internals <em>&amp; Security</em></span></a>
+    <div class="search-wrap">
+      <input id="site-search" type="search" placeholder="Search concepts, terms, tools…" autocomplete="off" aria-label="Search the knowledge base">
+      <div id="search-results" class="search-results" role="listbox" hidden></div>
+    </div>
+    <nav class="top-links" aria-label="Utility navigation">
+      <a href="glossary.html">Glossary</a>
+      <a href="references.html">Sources</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Sections">
+    <nav class="sidebar-nav"><input id="sidebar-filter" type="search" placeholder="Filter pages…" aria-label="Filter pages"><details class="nav-section"><summary>Foundations</summary><ul><li><a href="ad-overview.html">Active Directory Overview</a></li><li><a href="windows-domain-architecture.html">Windows Domain Architecture</a></li><li><a href="forests-domains-trees.html">Forests, Domains and Trees</a></li><li><a href="organizational-units.html">Organizational Units</a></li><li><a href="domain-controllers.html">Domain Controllers</a></li><li><a href="sites-and-subnets.html">Sites and Subnets</a></li><li><a href="directory-partitions.html">Directory Partitions</a></li><li><a href="global-catalog.html">Global Catalog</a></li><li><a href="fsmo-roles.html">FSMO Roles</a></li><li><a href="ad-schema.html">AD Schema</a></li><li><a href="replication.html">Replication</a></li><li><a href="sysvol.html">SYSVOL</a></li><li><a href="ad-ds-and-entra-id.html">AD DS and Entra ID</a></li></ul></details><details class="nav-section"><summary>Directory Data and Objects</summary><ul><li><a href="ad-objects.html">AD Objects</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="object-classes.html">Object Classes</a></li><li><a href="distinguished-names.html">Distinguished Names</a></li><li><a href="ldap.html">LDAP</a></li><li><a href="ldap-operations.html">LDAP Queries and Operations</a></li><li><a href="security-principals.html">Security Principals</a></li><li><a href="users.html">Users</a></li><li><a href="computers.html">Computers</a></li><li><a href="groups.html">Groups</a></li><li><a href="group-scope-and-membership.html">Group Scope and Membership</a></li><li><a href="directory-data-storage.html">Directory Data Storage</a></li><li><a href="ad-database-concepts.html">AD Database Concepts</a></li><li><a href="service-accounts.html">Service Accounts</a></li><li><a href="managed-service-accounts.html">Managed Service Accounts</a></li></ul></details><details class="nav-section"><summary>Windows Security Architecture</summary><ul><li><a href="windows-security-architecture.html">Windows Security Architecture</a></li><li><a href="sids.html">SIDs</a></li><li><a href="security-tokens.html">Security Tokens</a></li><li><a href="logon-sessions.html">Logon Sessions</a></li><li><a href="lsass.html">LSASS</a></li><li><a href="user-rights.html">User Rights</a></li><li><a href="security-policy.html">Security Policy</a></li><li><a href="local-security-policy.html">Local Security Policy</a></li><li><a href="windows-security-objects.html">Windows Security Objects</a></li><li><a href="credential-architecture.html">Credential Architecture</a></li><li><a href="windows-auditing.html">Windows Auditing</a></li><li><a href="security-settings-engine.html">Security Settings Engine and Secedit.sdb</a></li><li><a href="service-security-model.html">Service Security Model</a></li></ul></details><details class="nav-section"><summary>ACLs and Permissions</summary><ul><li><a href="acl-fundamentals.html">ACL Fundamentals</a></li><li><a href="security-descriptors.html">Security Descriptors</a></li><li><a href="dacl.html">DACL</a></li><li><a href="sacl.html">SACL</a></li><li><a href="ace.html">ACE</a></li><li><a href="ace-types.html">ACE Types</a></li><li><a href="access-masks.html">Access Masks</a></li><li><a href="generic-permissions.html">Generic Permissions</a></li><li><a href="specific-permissions.html">Specific Permissions</a></li><li><a href="object-specific-permissions.html">Object-Specific Permissions</a></li><li><a href="guids-and-extended-rights.html">GUIDs and Extended Rights</a></li><li><a href="inheritance.html">ACL Inheritance</a></li><li><a href="sid-history.html">SID History</a></li><li><a href="ownership.html">Ownership</a></li><li><a href="effective-permissions.html">Effective Permissions</a></li><li><a href="ad-acls.html">AD ACLs</a></li><li><a href="file-folder-acls.html">File and Folder ACLs</a></li><li><a href="registry-acls.html">Registry ACLs</a></li><li><a href="service-acls.html">Service ACLs</a></li><li><a href="ad-delegation.html">AD Delegation</a></li><li><a href="permission-evaluation.html">Permission Evaluation</a></li><li><a href="mandatory-integrity-control.html">Mandatory Integrity Control (MIC)</a></li><li><a href="admin-sdholder-and-protected-objects.html">AdminSDHolder and Protected Objects</a></li><li><a href="common-misconceptions.html">Common Misconceptions</a></li></ul></details><details class="nav-section"><summary>Group Policy</summary><ul><li><a href="gp-fundamentals.html">Group Policy Fundamentals</a></li><li><a href="gp-architecture.html">Group Policy Architecture</a></li><li><a href="gpo-structure.html">GPO Structure</a></li><li><a href="gpc.html">GPC</a></li><li><a href="gpt.html">GPT</a></li><li><a href="gpo-storage.html">GPO Storage</a></li><li><a href="gpo-links.html">GPO Links</a></li><li><a href="gpo-scope.html">GPO Scope</a></li><li><a href="security-filtering.html">Security Filtering</a></li><li><a href="wmi-filtering.html">WMI Filtering</a></li><li><a href="gp-inheritance.html">GPO Inheritance</a></li><li><a href="link-order.html">Link Order</a></li><li><a href="enforced-gpos.html">Enforced GPOs</a></li><li><a href="block-inheritance.html">Block Inheritance</a></li><li><a href="lsdou.html">LSDOU</a></li><li><a href="loopback-processing.html">Loopback Processing</a></li><li><a href="computer-configuration.html">Computer Configuration</a></li><li><a href="user-configuration.html">User Configuration</a></li><li><a href="client-side-extensions.html">Client-Side Extensions</a></li><li><a href="gp-processing.html">Group Policy Processing</a></li><li><a href="registry-policy-and-admx.html">Registry Policy, ADMX and the Central Store</a></li><li><a href="policy-refresh.html">Policy Refresh</a></li><li><a href="rsop.html">RSoP</a></li><li><a href="gp-results.html">Group Policy Results</a></li><li><a href="gp-modeling.html">Group Policy Modeling</a></li><li><a href="gp-troubleshooting.html">Group Policy Troubleshooting</a></li><li><a href="policy-vs-preference.html">Policy vs Preference</a></li><li><a href="gpos-and-windows-security.html">GPOs and Windows Security</a></li><li><a href="gpos-and-effective-configuration.html">GPOs and Effective Configuration</a></li></ul></details><details class="nav-section"><summary>Authentication and Identity</summary><ul><li><a href="authentication-fundamentals.html">Authentication Fundamentals</a></li><li><a href="kerberos-architecture.html">Kerberos Architecture</a></li><li><a href="kerberos-tickets.html">Kerberos Tickets</a></li><li><a href="service-principal-names.html">Service Principal Names</a></li><li><a href="ntlm.html">NTLM</a></li><li><a href="ldap-authentication.html">LDAP Authentication</a></li><li><a href="authentication-vs-authorization.html">Authentication versus Authorization</a></li><li><a href="delegation.html">Delegation</a></li><li><a href="trust-relationships.html">Trust Relationships</a></li><li><a href="domain-trusts.html">Domain Trusts</a></li><li><a href="forest-trusts.html">Forest Trusts</a></li><li><a href="trust-direction.html">Trust Direction</a></li><li><a href="identity-lifecycle.html">Identity Lifecycle</a></li><li><a href="identity-resolution.html">Identity Resolution</a></li><li><a href="sid-filtering-and-trust-hardening.html">SID Filtering and Trust Hardening</a></li><li><a href="ad-certificate-services.html">AD Certificate Services (AD CS)</a></li><li><a href="certificate-templates.html">Certificate Templates</a></li><li><a href="enterprise-ca-and-ntauth.html">Enterprise CA and NT Auth Store</a></li></ul></details><details class="nav-section"><summary>Permissions, Configuration and Evaluation</summary><ul><li><a href="where-permissions-exist.html">Where Permissions Exist</a></li><li><a href="where-windows-security-settings-exist.html">Where Windows Security Settings Exist</a></li><li><a href="where-ad-permissions-exist.html">Where AD Permissions Exist</a></li><li><a href="where-gpo-configuration-exists.html">Where GPO Configuration Exists</a></li><li><a href="where-windows-configuration-exists.html">Where Windows Configuration Exists</a></li><li><a href="configuration-sources.html">Configuration Sources</a></li><li><a href="effective-state.html">Effective State</a></li><li><a href="configuration-precedence.html">Configuration Precedence</a></li><li><a href="source-vs-result.html">Source versus Result</a></li><li><a href="policy-evaluation.html">Policy Evaluation</a></li><li><a href="group-membership-resolution.html">Group Membership Resolution</a></li><li><a href="configuration-conflicts.html">Configuration Conflicts</a></li><li><a href="inheritance-and-scope.html">Inheritance and Scope</a></li><li><a href="direct-vs-policy-configuration.html">Direct vs Policy Configuration</a></li><li><a href="default-vs-customized.html">Default vs Customized Configuration</a></li><li><a href="evidence-and-verification.html">Evidence and Verification</a></li><li><a href="configuration-drift.html">Configuration Drift</a></li><li><a href="troubleshooting-evaluation.html">Evaluation Troubleshooting</a></li></ul></details><details class="nav-section"><summary>BloodHound and AD Visibility</summary><ul><li><a href="bh-architecture.html">BloodHound Architecture</a></li><li><a href="bh-editions.html">Editions and Versions</a></li><li><a href="collectors.html">Collectors</a></li><li><a href="data-collection.html">Data Collection</a></li><li><a href="ldap-collection.html">LDAP Collection</a></li><li><a href="directory-collection.html">Directory Collection</a></li><li><a href="acl-collection.html">ACL Collection</a></li><li><a href="group-membership-collection.html">Group Membership Collection</a></li><li><a href="trust-collection.html">Trust Collection</a></li><li><a href="computer-collection.html">Computer Collection</a></li><li><a href="sessions-and-local-groups.html">Sessions and Local Groups</a></li><li><a href="gpo-related-data.html">GPO-Related Data</a></li><li><a href="collection-scope.html">Collection Scope</a></li><li><a href="collection-output.html">Collector Output</a></li><li><a href="data-processing.html">Data Processing</a></li><li><a href="graph-modeling.html">Graph Modeling</a></li><li><a href="nodes.html">Nodes</a></li><li><a href="edges.html">Edges</a></li><li><a href="graph-relationships.html">Graph Relationships</a></li><li><a href="analysis.html">Analysis</a></li><li><a href="path-models.html">Path Models</a></li><li><a href="data-limitations.html">Data Limitations</a></li><li><a href="what-bh-does-not-represent.html">What BloodHound Does Not Represent</a></li><li><a href="bh-vs-effective-state.html">BloodHound vs Effective State</a></li><li><a href="bh-vs-admin-tools.html">BloodHound vs Administrative Tools</a></li><li><a href="data-interpretation.html">Data Interpretation</a></li><li><a href="defensive-use.html">Defensive Use</a></li></ul></details><details class="nav-section" open><summary>Defensive Auditing and Verification</summary><ul><li><a href="ad-security-auditing.html">AD Security Auditing</a></li><li><a href="acl-auditing.html">ACL Auditing</a></li><li><a href="delegation-auditing.html">Delegation Auditing</a></li><li><a href="group-membership-auditing.html">Group Membership Auditing</a></li><li><a href="gpo-auditing.html">GPO Auditing</a></li><li><a href="trust-auditing.html">Trust Auditing</a></li><li><a href="configuration-verification.html">Configuration Verification</a></li><li><a href="effective-state-verification.html">Effective State Verification</a></li><li><a href="rsop-and-policy-results.html">RSoP and Policy Results</a></li><li><a href="security-event-logs.html">Security Event Logs</a></li><li><a href="windows-audit-policies.html">Windows Audit Policies</a></li><li><a href="configuration-drift-audit.html">Configuration Drift Auditing</a></li><li><a href="security-baselines.html">Security Baselines</a></li><li><a href="common-investigation-errors.html">Common Investigation Errors</a></li><li><a href="evidence-sources-and-reliability.html">Evidence Sources and Reliability</a></li><li><a href="evidence-source-map.html" aria-current="page" class="active">Evidence Source Map</a></li></ul></details><details class="nav-section"><summary>Tools and Evidence Sources</summary><ul><li><a href="aduc.html">Active Directory Users and Computers</a></li><li><a href="adac.html">Active Directory Administrative Center</a></li><li><a href="adsi-edit.html">ADSI Edit</a></li><li><a href="gpmc.html">Group Policy Management Console</a></li><li><a href="rsat.html">RSAT</a></li><li><a href="powershell-ad.html">PowerShell AD Tooling</a></li><li><a href="security-policy-interfaces.html">Security Policy Interfaces</a></li><li><a href="gp-results-tool.html">Group Policy Results (tool)</a></li><li><a href="gp-modeling-tool.html">Group Policy Modeling (tool)</a></li><li><a href="bloodhound-tool.html">BloodHound (tool)</a></li><li><a href="sharphound-tool.html">SharpHound (tool)</a></li><li><a href="microsoft-diagnostic-tools.html">Microsoft Diagnostic Tools</a></li><li><a href="ad-database-inspection.html">AD Database Inspection</a></li></ul></details><details class="nav-section"><summary>Reference</summary><ul><li><a href="glossary.html">Glossary</a></li><li><a href="references.html">All References</a></li><li><a href="about.html">About / Methodology</a></li><li><a href="diagram-index.html">Diagram Index</a></li></ul></details></nav>
+  </aside>
+  <main id="main" class="main" tabindex="-1">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">›</span><span>Defensive Auditing and Verification</span><span class="sep">›</span><span>Evidence Source Map</span></div>
+    <div class="page-head">
+      <p class="section-label">Defensive Auditing and Verification</p>
+      <h1>Evidence Source Map </h1>
+      <p class="summary">A hub mapping each investigative question type to the evidence source that can answer it, the layer that source reveals, and the limitation that prevents a single observation from being conclusive.</p>
+    </div>
+    <details class="mobile-toc"><summary>On this page</summary><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-l2"><a href="#overview">Overview</a></li><li class="toc-l2"><a href="#why-this-exists">Why this exists</a></li><li class="toc-l2"><a href="#how-to-read-the-map">How to read the map</a></li><li class="toc-l2"><a href="#the-map">The map</a></li><li class="toc-l2"><a href="#domain-specific-decision-rules">Domain-specific decision rules</a></li><li class="toc-l2"><a href="#common-misconceptions">Common misconceptions</a></li><li class="toc-l2"><a href="#defensive-administrative-relevance">Defensive / administrative relevance</a></li><li class="toc-l2"><a href="#limitations-what-this-page-does-not-tell-you">Limitations — What this page does not tell you</a></li><li class="toc-l2"><a href="#related-concepts">Related concepts</a></li></ul></nav></details>
+    <article class="content"><h2 id="overview">Overview</h2>
+<p>An investigation usually fails because a source answers a different question than the one asked, not because the source is broken. This page is the lookup hub: for each common question type it names the evidence source that addresses the question, the layer that source exposes, and the limitation that makes a single observation insufficient. The mechanisms behind each answer live on canonical pages — for example <a class="concept-link" href="effective-permissions.html">Effective Permissions</a>, <a class="concept-link" href="rsop.html">RSoP</a>, <a class="concept-link" href="windows-auditing.html">Windows Auditing</a> and <a class="concept-link" href="configuration-drift.html">Configuration Drift</a> — and are not redefined here. <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-modeling-results">Microsoft Learn: Group Policy Modeling and Results in Windows</a></p>
+<h2 id="why-this-exists">Why this exists</h2>
+<p>Active Directory Domain Services (AD DS) evidence is distributed across stores: directory attributes in <code>ntds.dit</code> on each domain controller (DC), Group Policy Template files in SYSVOL, the LSA policy database and <code>Secedit.sdb</code> on each host, object security descriptors, access tokens and tickets in memory, and events in channels. No interface spans all of them: a GPO editor shows authored intent, a directory query one replica, RSoP a calculation, and an event an observation on one machine. <a class="concept-link" href="evidence-and-verification.html">Evidence and Verification</a> supplies the method; this table the source selection.</p>
+<h2 id="how-to-read-the-map">How to read the map</h2>
+<p>State the proposition first — "this value is stored on this DC", "this setting will apply on this host", or "this event occurred on this machine" — then choose the row whose output type matches. Four layers are used: <strong>stored/authored</strong>, <strong>replicated-on-a-named-DC</strong>, <strong>calculated/effective</strong> and <strong>observed/runtime</strong> (<a class="concept-link" href="source-vs-result.html">Source versus Result</a>; <a class="concept-link" href="evidence-sources-and-reliability.html">Evidence Sources and Reliability</a>). Corroborate high-stakes claims in two layers; a discrepancy between layers is diagnostic. For example, <code>secpol.msc</code> shows the local GPO, while <code>auditpol /get</code> reports LSA-enforced state. <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/auditpol-local-security-policy-results-differ">Microsoft Learn Support: AuditPol and Local Security Policy results may differ</a></p>
+<h2 id="the-map">The map</h2>
+<table>
+<thead>
+<tr>
+<th>Question type</th>
+<th>Correct evidence source</th>
+<th>What it shows</th>
+<th>Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What value is literally stored on an AD object?</td>
+<td>ADUC Attribute Editor, <a class="concept-link" href="adsi-edit.html">ADSI Edit</a>, <code>Get-ADObject -Properties *</code> with explicit <code>-Server</code></td>
+<td>Raw attribute values on the queried DC's replica</td>
+<td>One replica only; ADWS required for ADAC/module; GUI display cap and client-side filtering</td>
+</tr>
+<tr>
+<td>Is directory state consistent across DCs?</td>
+<td><code>repadmin /showrepl</code>, <code>/replsum</code>, <code>/csv</code>; <code>dcdiag /e /s:&lt;DC&gt;</code></td>
+<td>Last success/failure, latency, connectivity, role and DNS health</td>
+<td>Replication state is not semantic correctness; several <code>dcdiag</code> tests have documented blind spots <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dcdiag">Microsoft Learn: dcdiag — known tests</a></td>
+</tr>
+<tr>
+<td>What rights are explicitly on an object?</td>
+<td><code>dsacls "&lt;DN&gt;" /A</code>, <code>Get-Acl</code> on the AD drive, ADUC Security -&gt; Advanced</td>
+<td>ACEs, owner, SACL and inheritance flags in the descriptor</td>
+<td><code>dsacls</code> output is unsorted; a descriptor is not a token evaluation; schema defaults may be implicit</td>
+</tr>
+<tr>
+<td>What effective rights does one principal have on one object?</td>
+<td>ADUC Advanced Security Settings -&gt; Effective Permissions</td>
+<td>A calculated result for that principal/object pair</td>
+<td>Per-object and per-principal; not the live logon token; must be repeated over scope</td>
+</tr>
+<tr>
+<td>Which GPOs are linked to a container?</td>
+<td><a class="concept-link" href="gpmc.html">Group Policy Management Console</a> links, link order, Enforced, Block Inheritance, security/WMI filters</td>
+<td>Authored intent and scope of management</td>
+<td>A link is not an application; filtering and loopback can change the result</td>
+</tr>
+<tr>
+<td>What <em>would</em> apply to a hypothetical user or computer?</td>
+<td>GPMC Group Policy Modeling (planning mode)</td>
+<td>Simulated net effect, winning GPO and precedence</td>
+<td>Calculated on a DC; excludes local GPOs; requires Modeling permission <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-modeling-results">Microsoft Learn: Modeling and Results</a></td>
+</tr>
+<tr>
+<td>What <em>actually</em> applied to a host or user?</td>
+<td>GPMC Group Policy Results, <code>gpresult /h|/r</code>, <code>Get-GPResultantSetOfPolicy</code></td>
+<td>Applied settings, winning GPO, denied GPOs</td>
+<td>Results permission or local admin required; reporting store can lag; the cmdlet is logging-mode only</td>
+</tr>
+<tr>
+<td>Why has a GPO not reached a host?</td>
+<td>AD replication status + SYSVOL/DFSR status + client refresh timing</td>
+<td>Two independent replication paths and refresh cycles</td>
+<td>Typical timings are not guarantees; some extensions process only in the foreground</td>
+</tr>
+<tr>
+<td>Is a setting domain-controlled or local?</td>
+<td>GPMC Results (Winning GPO) versus <code>secedit /export</code>, LGPO export and the local GPO</td>
+<td>Attribution and local override</td>
+<td>Modeling ignores local GPOs; security settings can tattoo</td>
+</tr>
+<tr>
+<td>What is the effective audit configuration?</td>
+<td><code>auditpol /get /category:*</code>, <code>/list /subcategory:*</code></td>
+<td>LSA-enforced subcategory state</td>
+<td><code>secpol.msc</code> shows only the local GPO; basic and advanced policy do not merge cleanly <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/auditpol-local-security-policy-results-differ">Microsoft Learn Support: AuditPol vs Local Security Policy</a></td>
+</tr>
+<tr>
+<td>Why are no object-access events appearing?</td>
+<td>Audit subcategory + object SACL + schema <code>searchFlags</code> bit 8 + channel retention</td>
+<td>The complete event-generation chain</td>
+<td>Every link can suppress events; DS Access events occur only on DCs</td>
+</tr>
+<tr>
+<td>What is in the Security or operational logs?</td>
+<td>Event Viewer, <code>Get-WinEvent</code> filters, archived <code>.evtx</code>, <code>ForwardedEvents</code></td>
+<td>Chronological events from the machine that produced them</td>
+<td>Circular overwrite, clearing (1102), lost audits (4612), wrong-host collection <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-7.6">Microsoft Learn: Get-WinEvent</a></td>
+</tr>
+<tr>
+<td>Is a host baseline-compliant?</td>
+<td>SCT baselines, Policy Analyzer, <code>secedit /analyze</code>, LGPO export</td>
+<td>Drift versus a reference set</td>
+<td>Baseline comparison is not an effective-state assertion; <code>secedit</code> logs are overwritten on rerun <a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10">Microsoft Learn: Security Compliance Toolkit Guide</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figure: Selecting an evidence source by question layer.</strong></p>
+<pre><code class="language-mermaid">flowchart TD
+  A[Question about AD DS or a host] --&gt; B{Which layer is asserted?}
+  B --&gt;|stored| C[Directory query or GPO editor: one source]
+  B --&gt;|replicated| D[repadmin / dcdiag on a named DC]
+  B --&gt;|calculated| E[RSoP Results, effective permissions, resultant PSO]
+  B --&gt;|observed| F[whoami, auditpol, event channels]
+  C --&gt; G[Record target, time, privilege, scope]
+  D --&gt; G
+  E --&gt; G
+  F --&gt; G
+  G --&gt; H[Corroborate across two layers]
+  click D &quot;microsoft-diagnostic-tools.html&quot; &quot;Microsoft Diagnostic Tools&quot;
+  click E &quot;effective-permissions.html&quot; &quot;Effective Permissions&quot;
+  click G &quot;user-rights.html&quot; &quot;User Rights&quot;
+</code></pre>
+<p>The branches are output types, not competing tools. Stored and replicated answers describe data; calculated answers describe what a documented engine derives; observed answers describe what a host or logon session actually did. The final node is the discipline described at <a class="concept-link" href="evidence-sources-and-reliability.html">Evidence Sources and Reliability</a>: every finding is qualified by its binding target, retrieval time, privilege context and scope.</p>
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-modeling-results">Microsoft Learn: Group Policy Modeling and Results in Windows</a>; <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/auditpol-local-security-policy-results-differ">Microsoft Learn Support: AuditPol and Local Security Policy results may differ</a>; <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dcdiag">Microsoft Learn: dcdiag</a>; <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-7.6">Microsoft Learn: Get-WinEvent</a>.</p>
+<h2 id="domain-specific-decision-rules">Domain-specific decision rules</h2>
+<ul>
+<li><strong>Directory questions</strong> bind to a named DC and name the partition; health checks use <a class="concept-link" href="microsoft-diagnostic-tools.html">Microsoft Diagnostic Tools</a>.</li>
+<li><strong>Group Policy questions</strong> separate authored links (<a class="concept-link" href="gpo-auditing.html">GPO Auditing</a>), simulated effect (<a class="concept-link" href="gp-modeling.html">Group Policy Modeling</a>) and observed effect (<a class="concept-link" href="gp-results.html">Group Policy Results</a>); refresh timing belongs in the finding.</li>
+<li><strong>Windows security questions</strong> distinguish GPO-delivered settings, the local <a class="concept-link" href="security-policy.html">Security Policy</a> database and runtime token state; see <a class="concept-link" href="windows-audit-policies.html">Windows Audit Policies</a>.</li>
+<li><strong>Event questions</strong> verify the generation chain before treating absence as negative (<a class="concept-link" href="security-event-logs.html">Security Event Logs</a>).</li>
+</ul>
+<h2 id="common-misconceptions">Common misconceptions</h2>
+<ul>
+<li>"I queried the domain" is not a DC identity; tool binding follows locator rules unless a target is pinned.</li>
+<li>A GUI display is not necessarily a server-side result: <a class="concept-link" href="adac.html">Active Directory Administrative Center</a>-style views can filter on the client and cap displayed objects.</li>
+<li>A baseline report is a comparison, not proof that a setting was applied or enforced.</li>
+<li>Modeling and Results are different RSoP modes; neither substitutes for the other.</li>
+</ul>
+<h2 id="defensive-administrative-relevance">Defensive / administrative relevance</h2>
+<p>Record the question, exact source, binding target, retrieval time, privilege context, scope, prerequisites verified, and limitations for each finding. Corroborate with a directory query, an effective-state engine and a runtime observation when the claim matters. Negative findings are the least reliable because each link in the generation or query chain must be proven.</p>
+<h2 id="limitations-what-this-page-does-not-tell-you">Limitations — What this page does not tell you</h2>
+<p>This page does not define RSoP, security descriptors, access-check evaluation or event internals — those have canonical pages. It gives no repair runbooks, no complete tool catalog, no event-ID reference and no command syntax beyond documented diagnostic examples. It cannot establish which DC your environment actually selected, whether your logs were cleared before collection, or whether a baseline applies to your organization; those must be verified in the target environment. Version-dependent defaults and archived documentation must be rechecked against the operating systems in scope.</p>
+<h2 id="related-concepts">Related concepts</h2>
+<p><a class="concept-link" href="evidence-and-verification.html">Evidence and Verification</a>, <a class="concept-link" href="evidence-sources-and-reliability.html">Evidence Sources and Reliability</a>, <a class="concept-link" href="source-vs-result.html">Source versus Result</a>, <a class="concept-link" href="common-investigation-errors.html">Common Investigation Errors</a>, <a class="concept-link" href="effective-state-verification.html">Effective State Verification</a>, <a class="concept-link" href="windows-auditing.html">Windows Auditing</a>, <a class="concept-link" href="microsoft-diagnostic-tools.html">Microsoft Diagnostic Tools</a>, <a class="concept-link" href="gpo-auditing.html">GPO Auditing</a>, <a class="concept-link" href="configuration-drift.html">Configuration Drift</a></p></article>
+    <div class="related"><p class="related-title">Related concepts</p><a href="evidence-and-verification.html">Evidence and Verification</a><a href="evidence-sources-and-reliability.html">Evidence Sources and Reliability</a><a href="source-vs-result.html">Source versus Result</a><a href="common-investigation-errors.html">Common Investigation Errors</a><a href="effective-state-verification.html">Effective State Verification</a><a href="windows-auditing.html">Windows Auditing</a><a href="microsoft-diagnostic-tools.html">Microsoft Diagnostic Tools</a></div>
+    <section class="page-refs" aria-labelledby="refs-heading">
+      <h2 id="refs-heading">References</h2>
+      <ol class="references"><li><strong>1. <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-modeling-results" rel="nofollow noopener">Group Policy Modeling and Results in Windows</a></strong><br><span class="ref-meta">Author/org: Microsoft (Orin-Thomas) · Section/page: Modeling vs Results; permissions; local GPO caveat; gpresult · Date/version: 2024-04-16</span></li><li><strong>2. <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/auditpol-local-security-policy-results-differ" rel="nofollow noopener">AuditPol and Local Security Policy results may differ</a></strong><br><span class="ref-meta">Author/org: Microsoft Learn Support · Section/page: Cause (Audit.csv vs LSA); Resolution (auditpol /get /category:*) · Date/version: 2026-02-12</span></li><li><strong>3. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-7.6" rel="nofollow noopener">Get-WinEvent</a></strong><br><span class="ref-meta">Author/org: Microsoft (sdwheeler) · Section/page: Description; examples 1-19; -Force/-Oldest; filter parameters · Date/version: 2026-08-12</span></li><li><strong>4. <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/advanced-audit-policy-configuration" rel="nofollow noopener">Advanced Audit Policy Configuration settings</a></strong><br><span class="ref-meta">Author/org: Microsoft (robinharwood) · Section/page: Categories/subcategories; event placement; defaults and volume · Date/version: 2025-05-29</span></li><li><strong>5. <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dcdiag" rel="nofollow noopener">dcdiag</a></strong><br><span class="ref-meta">Author/org: Microsoft (robinharwood) · Section/page: Known tests; blind spots; /s: target · Date/version: 2023-11-14</span></li><li><strong>6. <a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10" rel="nofollow noopener">Microsoft Security Compliance Toolkit Guide</a></strong><br><span class="ref-meta">Author/org: Microsoft (officedocspr5) · Section/page: Policy Analyzer; LGPO; baseline components · Date/version: 2025-08-18</span></li><li><strong>7. <a href="https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adtrust?view=windowsserver2025-ps" rel="nofollow noopener">Get-ADTrust</a></strong><br><span class="ref-meta">Author/org: Microsoft (robinharwood) · Section/page: Description; -Server default rules; Notes · Date/version: 2016-12-27</span></li></ol>
+    </section>
+    <nav class="page-nav"><a class="nav-btn prev" href="evidence-sources-and-reliability.html">Previous: Evidence Sources and Reliability</a><a class="nav-btn next" href="aduc.html">Next: Active Directory Users and Computers</a></nav>
+  </main>
+  <aside class="context" aria-label="Contextual information">
+    <nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-l2"><a href="#overview">Overview</a></li><li class="toc-l2"><a href="#why-this-exists">Why this exists</a></li><li class="toc-l2"><a href="#how-to-read-the-map">How to read the map</a></li><li class="toc-l2"><a href="#the-map">The map</a></li><li class="toc-l2"><a href="#domain-specific-decision-rules">Domain-specific decision rules</a></li><li class="toc-l2"><a href="#common-misconceptions">Common misconceptions</a></li><li class="toc-l2"><a href="#defensive-administrative-relevance">Defensive / administrative relevance</a></li><li class="toc-l2"><a href="#limitations-what-this-page-does-not-tell-you">Limitations — What this page does not tell you</a></li><li class="toc-l2"><a href="#related-concepts">Related concepts</a></li></ul></nav>
+    <div class="context-note">
+      <p class="context-title">How to read this page</p>
+      <p>Mechanism pages distinguish <strong>where data lives</strong>, <strong>how it is applied</strong>, <strong>how it is evaluated</strong>, and <strong>what a tool can observe</strong>. Defaults are not assumptions — verify the environment.</p>
+    </div>
+  </aside>
+</div>
+<footer class="footer">
+  <p>Active Directory Internals &amp; Security — a source-cited technical reference. See <a href="about.html">methodology</a> and <a href="references.html">all sources</a>.</p>
+</footer>
+</body>
+</html>

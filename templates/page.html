@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} — Active Directory Internals &amp; Security</title>
+<meta name="description" content="{{SUMMARY}}">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/mermaid.min.js" defer></script>
+<script src="assets/search-index.js" defer></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body data-slug="{{PAGE_SLUG}}">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <a class="brand" href="index.html"><span class="brand-mark">AD</span> <span class="brand-text">Active Directory Internals <em>&amp; Security</em></span></a>
+    <div class="search-wrap">
+      <input id="site-search" type="search" placeholder="Search concepts, terms, tools…" autocomplete="off" aria-label="Search the knowledge base">
+      <div id="search-results" class="search-results" role="listbox" hidden></div>
+    </div>
+    <nav class="top-links" aria-label="Utility navigation">
+      <a href="glossary.html">Glossary</a>
+      <a href="references.html">Sources</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Sections">
+    <nav class="sidebar-nav">{{SIDEBAR}}</nav>
+  </aside>
+  <main id="main" class="main" tabindex="-1">
+    <div class="breadcrumb">{{BREADCRUMB}}</div>
+    <div class="page-head">
+      <p class="section-label">{{SECTION_TITLE}}</p>
+      <h1>{{TITLE}} {{BADGE}}</h1>
+      <p class="summary">{{SUMMARY}}</p>
+    </div>
+    <details class="mobile-toc"><summary>On this page</summary>{{TOC}}</details>
+    <article class="content">{{CONTENT}}</article>
+    {{RELATED}}
+    <section class="page-refs" aria-labelledby="refs-heading">
+      <h2 id="refs-heading">References</h2>
+      {{REFS}}
+    </section>
+    {{PREVNEXT}}
+  </main>
+  <aside class="context" aria-label="Contextual information">
+    {{TOC}}
+    <div class="context-note">
+      <p class="context-title">How to read this page</p>
+      <p>Mechanism pages distinguish <strong>where data lives</strong>, <strong>how it is applied</strong>, <strong>how it is evaluated</strong>, and <strong>what a tool can observe</strong>. Defaults are not assumptions — verify the environment.</p>
+    </div>
+  </aside>
+</div>
+<footer class="footer">
+  <p>Active Directory Internals &amp; Security — a source-cited technical reference. See <a href="about.html">methodology</a> and <a href="references.html">all sources</a>.</p>
+</footer>
+</body>
+</html>

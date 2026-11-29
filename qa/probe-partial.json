@@ -1,0 +1,332 @@
+{
+  "home": {
+    "title": "Active Directory Internals & Security — Active Directory Internals & Security",
+    "mermaidBlocks": 0,
+    "renderedSvg": 1,
+    "svgAnchors": [
+      {
+        "href": "directory-data-storage.html",
+        "text": "L1 · STORAGE / SOURCENTDS.dit · SYSVOL/GPT · "
+      },
+      {
+        "href": "replication.html",
+        "text": "L2 · TRANSPORT / REPLICATIONAD replication · "
+      },
+      {
+        "href": "gpo-scope.html",
+        "text": "L3 · SCOPE / SELECTIONGPO links · security/WM"
+      },
+      {
+        "href": "client-side-extensions.html",
+        "text": "L4 · APPLICATION / ENFORCEMENTClient-side ext"
+      },
+      {
+        "href": "permission-evaluation.html",
+        "text": "L5 · EVALUATIONAccess check · token compositi"
+      },
+      {
+        "href": "effective-state.html",
+        "text": "L6 · EFFECTIVE / OBSERVEDgpresult · whoami · "
+      },
+      {
+        "href": "evidence-sources-and-reliability.html",
+        "text": "L7 · EVIDENCE / TOOL VIEWGPMC · ADUC · ADSI E"
+      }
+    ],
+    "diagramSourceDetails": 1,
+    "mermaidVersion": "unknown",
+    "bodyScrollWidth": 1440,
+    "innerWidth": 1440
+  },
+  "search": {
+    "LSDOU": {
+      "hidden": false,
+      "n": 12,
+      "active": 1,
+      "items": [
+        {
+          "t": "LSDOU",
+          "s": "Group Policy",
+          "href": "lsdou.html"
+        },
+        {
+          "t": "LSDOU",
+          "s": "Glossary",
+          "href": "lsdou.html"
+        },
+        {
+          "t": "Group Policy Processing",
+          "s": "Group Policy",
+          "href": "gp-processing.html"
+        },
+        {
+          "t": "GPO-Related Data",
+          "s": "BloodHound and AD Visibility",
+          "href": "gpo-related-data.html"
+        }
+      ]
+    },
+    "DACL": {
+      "hidden": false,
+      "n": 12,
+      "active": 1,
+      "items": [
+        {
+          "t": "DACL",
+          "s": "ACLs and Permissions",
+          "href": "dacl.html"
+        },
+        {
+          "t": "DACL",
+          "s": "Glossary",
+          "href": "dacl.html"
+        },
+        {
+          "t": "Inheritance",
+          "s": "ACLs and Permissions",
+          "href": "inheritance.html"
+        },
+        {
+          "t": "GPC",
+          "s": "Group Policy",
+          "href": "gpc.html"
+        }
+      ]
+    },
+    "RSoP": {
+      "hidden": false,
+      "n": 12,
+      "active": 1,
+      "items": [
+        {
+          "t": "RSoP",
+          "s": "Group Policy",
+          "href": "rsop.html"
+        },
+        {
+          "t": "RSoP",
+          "s": "Glossary",
+          "href": "rsop.html"
+        },
+        {
+          "t": "RSoP and Policy Results",
+          "s": "Defensive Auditing and Verification",
+          "href": "rsop-and-policy-results.html"
+        },
+        {
+          "t": "BloodHound vs Administrative Tools",
+          "s": "BloodHound and AD Visibility",
+          "href": "bh-vs-admin-tools.html"
+        }
+      ]
+    },
+    "BloodHound": {
+      "hidden": false,
+      "n": 12,
+      "active": 1,
+      "items": [
+        {
+          "t": "BloodHound",
+          "s": "Glossary",
+          "href": "bh-architecture.html"
+        },
+        {
+          "t": "BloodHound Architecture",
+          "s": "BloodHound and AD Visibility",
+          "href": "bh-architecture.html"
+        },
+        {
+          "t": "BloodHound vs Administrative Tools",
+          "s": "BloodHound and AD Visibility",
+          "href": "bh-vs-admin-tools.html"
+        },
+        {
+          "t": "BloodHound vs Effective State",
+          "s": "BloodHound and AD Visibility",
+          "href": "bh-vs-effective-state.html"
+        }
+      ]
+    },
+    "AD CS": {
+      "hidden": false,
+      "n": 12,
+      "active": 1,
+      "items": [
+        {
+          "t": "AD CS",
+          "s": "Glossary",
+          "href": "ad-certificate-services.html"
+        },
+        {
+          "t": "AD Certificate Services (AD CS)",
+          "s": "Authentication and Identity",
+          "href": "ad-certificate-services.html"
+        },
+        {
+          "t": "Certificate Templates",
+          "s": "Authentication and Identity",
+          "href": "certificate-templates.html"
+        },
+        {
+          "t": "Enterprise CA and NT Auth Store",
+          "s": "Authentication and Identity",
+          "href": "enterprise-ca-and-ntauth.html"
+        }
+      ]
+    },
+    "SACL": {
+      "hidden": false,
+      "n": 12,
+      "active": 1,
+      "items": [
+        {
+          "t": "SACL",
+          "s": "ACLs and Permissions",
+          "href": "sacl.html"
+        },
+        {
+          "t": "SACL",
+          "s": "Glossary",
+          "href": "sacl.html"
+        },
+        {
+          "t": "AD ACLs",
+          "s": "ACLs and Permissions",
+          "href": "ad-acls.html"
+        },
+        {
+          "t": "Registry ACLs",
+          "s": "ACLs and Permissions",
+          "href": "registry-acls.html"
+        }
+      ]
+    },
+    "gpresult": {
+      "hidden": false,
+      "n": 12,
+      "active": 1,
+      "items": [
+        {
+          "t": "Group Policy Results (tool)",
+          "s": "Tools and Evidence Sources",
+          "href": "gp-results-tool.html"
+        },
+        {
+          "t": "Group Policy Results",
+          "s": "Glossary",
+          "href": "gp-results.html"
+        },
+        {
+          "t": "Group Policy Results",
+          "s": "Group Policy",
+          "href": "gp-results.html"
+        },
+        {
+          "t": "AD Security Auditing",
+          "s": "Defensive Auditing and Verification",
+          "href": "ad-security-auditing.html"
+        }
+      ]
+    },
+    "GPO scope": {
+      "hidden": false,
+      "n": 12,
+      "active": 1,
+      "items": [
+        {
+          "t": "GPO Scope",
+          "s": "Group Policy",
+          "href": "gpo-scope.html"
+        },
+        {
+          "t": "Configuration Precedence",
+          "s": "Permissions, Configuration and Evaluation",
+          "href": "configuration-precedence.html"
+        },
+        {
+          "t": "Defensive Use",
+          "s": "BloodHound and AD Visibility",
+          "href": "defensive-use.html"
+        },
+        {
+          "t": "GPO-Related Data",
+          "s": "BloodHound and AD Visibility",
+          "href": "gpo-related-data.html"
+        }
+      ]
+    },
+    "zzzznotfound": {
+      "hidden": false,
+      "n": 0,
+      "active": 0,
+      "items": []
+    }
+  },
+  "search_slash": "site-search",
+  "search_arrow_active": 1,
+  "search_enter_url": "/lsdou.html",
+  "search_enter_h1": "LSDOU",
+  "kerberos": {
+    "svg": 1,
+    "anchors": 0,
+    "source": 1,
+    "sourceText": "flowchart LR\n  C[\"Client principal\"] -->|\"AS-REQ + pre-authentication\"| AS[\"AS entry point in KDC on a DC\"]\n  K[\"krbtgt ",
+    "caption": 1,
+    "refs": 6,
+    "toc": 12,
+    "pageNav": [
+      "authentication-fundamentals.html",
+      "kerberos-tickets.html"
+    ],
+    "overflow": false
+  },
+  "tablet": {
+    "layoutCols": "250px 706.828px",
+    "contextDisplay": "none",
+    "mobileToc": "block",
+    "sidebarDisplay": "block",
+    "menuToggle": "none",
+    "overflow": false,
+    "scrollWidth": 1024,
+    "innerWidth": 1024
+  },
+  "mobile": {
+    "layoutCols": "358px",
+    "sidebarDisplay": "none",
+    "contextDisplay": "none",
+    "mobileToc": "block",
+    "topLinks": "none",
+    "menuToggle": "block",
+    "overflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "tocCount": 6
+  },
+  "mobile_sidebar_open": {
+    "expanded": "true",
+    "display": "block",
+    "rect": {
+      "top": 56,
+      "width": 390,
+      "height": 542.078125
+    },
+    "navSections": 11
+  },
+  "search_overlay_error": "no close frame received or sent",
+  "glossary": {
+    "ERROR": "no close frame received or sent"
+  },
+  "references": {
+    "ERROR": "no close frame received or sent"
+  },
+  "diagram-index": {
+    "ERROR": "no close frame received or sent"
+  },
+  "about": {
+    "ERROR": "no close frame received or sent"
+  },
+  "file_protocol_error": "no close frame received or sent",
+  "console_errors": [
+    "{'method': 'Log.entryAdded', 'params': {'entry': {'source': 'network', 'level': 'error', 'text': 'Failed to load resource: the server responded with a status of 404 (File not found)', 'timestamp': 1795920442677.076, 'url': 'http://127.0.0.1:8123/favicon.ico', 'networkRequestId': '12821.9'}}}"
+  ]
+}

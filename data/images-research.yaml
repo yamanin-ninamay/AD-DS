@@ -1,0 +1,155 @@
+images:
+- file: aduc-account-properties-sensitive.png
+  suggested_page: aduc
+  caption: ADUC user account properties with the 'Account is sensitive and cannot be delegated' option
+    highlighted
+  source_title: Active Directory Accounts | Microsoft Learn
+  source_page: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-default-user-accounts
+  image_url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/media/active-directory-account-properties.png
+  organization: Microsoft
+  license_note: Microsoft Learn documentation image; CC BY 4.0 with attribution to source page
+- file: aduc-attribute-editor.png
+  suggested_page: aduc
+  caption: ADUC Attribute Editor tab showing the msDFSR-Options attribute of a SYSVOL Subscription object
+  source_title: Recover SYSVOL - Training | Microsoft Learn
+  source_page: https://learn.microsoft.com/en-us/training/modules/troubleshoot-active-directory/4-recover-sysvol
+  image_url: https://learn.microsoft.com/en-us/training/wwl-azure/troubleshoot-active-directory/media/msdfsr-options.png
+  organization: Microsoft
+  license_note: Microsoft Learn documentation image; CC BY 4.0 with attribution to source page
+- file: aduc-advanced-security-settings.png
+  suggested_page: dacl
+  caption: Advanced Security Settings dialog for an AD group, listing permission entries and inheritance
+  source_title: Appendix I - Creating Management Accounts for Protected Accounts and Groups in Active
+    Directory | Microsoft Learn
+  source_page: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/component-updates/appendix-i--creating-management-accounts-for-protected-accounts-and-groups-in-active-directory
+  image_url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/component-updates/media/appendix-i--creating-management-accounts-for-protected-accounts-and-groups-in-active-directory/sad_135.png
+  organization: Microsoft
+  license_note: Microsoft Learn documentation image; CC BY 4.0 with attribution to source page
+- file: adac-overview.png
+  suggested_page: adac
+  caption: Active Directory Administrative Center with the IT OU selected in the contoso.com domain
+  source_title: Manage objects and their properties in AD DS - Training | Microsoft Learn
+  source_page: https://learn.microsoft.com/en-us/training/modules/introduction-to-ad-ds/6-manage-objects-active-directory
+  image_url: https://learn.microsoft.com/en-us/training/wwl-windows-server/introduction-to-ad-ds/media/m6-administrative-center-195c7431.png
+  organization: Microsoft
+  license_note: Microsoft Learn documentation image; CC BY 4.0 with attribution to source page
+- file: adac-fine-grained-password-policy.png
+  suggested_page: adac
+  caption: ADAC Password Settings editor used to create a fine-grained password policy
+  source_title: AD DS Simplified Administration | Microsoft Learn
+  source_page: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-ds-simplified-administration
+  image_url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/media/ad-ds-simplified-administration/adds_smi_tr_fgpp.png
+  organization: Microsoft
+  license_note: Microsoft Learn documentation image; CC BY 4.0 with attribution to source page
+- file: adsiedit-console.gif
+  suggested_page: adsiedit
+  caption: ADSI Edit console showing naming contexts and an object attribute list
+  source_title: 'Adsiedit: Active Directory | Microsoft Learn'
+  source_page: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc773354(v=ws.10)
+  image_url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/images/cc773354.97cfb8a2-9792-4ed9-a5ed-ccefbf16c1dc(ws.10).gif
+  organization: Microsoft
+  license_note: Archived Microsoft Learn/TechNet documentation image; reuse terms not explicitly stated
+    on the archived page - confirm before publication
+- file: ad-effective-access.png
+  suggested_page: dacl
+  caption: Advanced Security Settings with the Effective Access tab selected for an AD object
+  source_title: Troubleshoot Microsoft Entra Connect objects and attributes | Microsoft Learn
+  source_page: https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/user-prov-sync/troubleshoot-aad-connect-objects-attributes
+  image_url: https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/user-prov-sync/media/troubleshoot-aad-connect-objects-attributes/advanced-security-settings.png
+  organization: Microsoft
+  license_note: Microsoft Learn documentation image; CC BY 4.0 with attribution to source page
+- file: gpmc-console.png
+  suggested_page: gpmc
+  caption: Group Policy Management Console showing a domain and its built-in GPOs
+  source_title: Create and manage group policy in Microsoft Entra Domain Services - Microsoft Entra ID
+    | Microsoft Learn
+  source_page: https://learn.microsoft.com/en-us/entra/identity/domain-services/manage-group-policy
+  image_url: https://learn.microsoft.com/en-us/entra/identity/domain-services/media/entra-domain-services-admin-guide/gp-management-console.png
+  organization: Microsoft
+  license_note: Microsoft Learn documentation image; CC BY 4.0 with attribution to source page
+- file: gpmc-editor.png
+  suggested_page: gpmc
+  caption: Group Policy Management Editor showing configured policy settings
+  source_title: Create and manage group policy in Microsoft Entra Domain Services - Microsoft Entra ID
+    | Microsoft Learn
+  source_page: https://learn.microsoft.com/en-us/entra/identity/domain-services/manage-group-policy
+  image_url: https://learn.microsoft.com/en-us/entra/identity/domain-services/media/entra-domain-services-admin-guide/gp-editor.png
+  organization: Microsoft
+  license_note: Microsoft Learn documentation image; CC BY 4.0 with attribution to source page
+- file: secpol-local-policy-audit.png
+  suggested_page: security-policy
+  caption: Local Security Policy console with the Audit Policy node and success/failure settings
+  source_title: Describe basic auditing categories - Training | Microsoft Learn
+  source_page: https://learn.microsoft.com/en-us/training/modules/implement-windows-server-auditing-diagnostics/2-describe-basic-auditing-categories
+  image_url: https://learn.microsoft.com/en-us/training/wwl-azure/implement-windows-server-auditing-diagnostics/media/local-policy.png
+  organization: Microsoft
+  license_note: Microsoft Learn documentation image; CC BY 4.0 with attribution to source page
+- file: event-viewer-security-log.png
+  suggested_page: event-viewer
+  caption: Event Viewer Security log listing audit events with event details below
+  source_title: Describe basic auditing categories - Training | Microsoft Learn
+  source_page: https://learn.microsoft.com/en-us/training/modules/implement-windows-server-auditing-diagnostics/2-describe-basic-auditing-categories
+  image_url: https://learn.microsoft.com/en-us/training/wwl-azure/implement-windows-server-auditing-diagnostics/media/security-log.png
+  organization: Microsoft
+  license_note: Microsoft Learn documentation image; CC BY 4.0 with attribution to source page
+- file: powershell-ad-optional-feature.png
+  suggested_page: powershell-ad
+  caption: PowerShell console showing Enable-ADOptionalFeature output for an AD DS optional feature
+  source_title: Enable Database 32k pages optional feature in Active Directory Domain Services on Windows
+    Server | Microsoft Learn
+  source_page: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/enable-32k-pages-optional-feature
+  image_url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/media/enable-32k-pages-optional-feature/powershell-output.png
+  organization: Microsoft
+  license_note: Microsoft Learn documentation image; CC BY 4.0 with attribution to source page
+- file: repadmin-replsummary.png
+  suggested_page: repadmin
+  caption: Command prompt showing repadmin /replsummary replication status output
+  source_title: Troubleshoot Microsoft Entra Connect objects and attributes | Microsoft Learn
+  source_page: https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/user-prov-sync/troubleshoot-aad-connect-objects-attributes
+  image_url: https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/user-prov-sync/media/troubleshoot-aad-connect-objects-attributes/repadmin-replsummary.png
+  organization: Microsoft
+  license_note: Microsoft Learn documentation image; CC BY 4.0 with attribution to source page
+- file: entra-connect-operations.png
+  suggested_page: entra-connect
+  caption: Microsoft Entra Connect Synchronization Service Manager Operations tab showing sync run history
+  source_title: Microsoft Entra Connect Synchronization Service Manager Operations - Microsoft Entra ID
+    | Microsoft Learn
+  source_page: https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-sync-service-manager-ui-operations
+  image_url: https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-service-manager-ui-operations/operations.png
+  organization: Microsoft
+  license_note: Microsoft Learn documentation image; CC BY 4.0 with attribution to source page
+- file: bloodhound-graph-path.png
+  suggested_page: bloodhound
+  caption: BloodHound Explore graph showing an attack path between a user and the Domain Admins group
+  source_title: Search and pathfinding | BloodHound Documentation
+  source_page: https://bloodhound.specterops.io/analyze-data/explore/search
+  image_url: https://mintcdn.com/specterops/dImdqZkBHR9kvzSD/images/explore/graph-example.png?fit=max&auto=format&n=dImdqZkBHR9kvzSD&q=85&s=a3ba37430e220f155763a3bae8c37c05
+  organization: SpecterOps
+  license_note: Official SpecterOps BloodHound documentation image; no explicit license stated on the
+    docs page - attribute to source and confirm reuse terms before publication
+notes: 'All 15 image URLs were fetched successfully on 2026-11-29 and returned image bytes; files were
+  saved under /tmp/opencode/adkb/assets/img/.
+
+  Microsoft Learn documentation and training content is published under Creative Commons Attribution 4.0
+  (CC BY 4.0) per the MicrosoftDocs repository licenses; attribution to the listed source page is required.
+  Microsoft trademarks and product UI remain Microsoft property; images should not imply endorsement.
+
+  The ADSI Edit console GIF comes from an archived TechNet-era Learn page (is_archived: true) whose page
+  does not state an explicit reuse license; confirm terms before publication and keep attribution.
+
+  The BloodHound image is hosted on SpecterOps'' official Mintlify documentation CDN; the docs page does
+  not state an explicit license, so attribute it to the BloodHound documentation and confirm reuse terms
+  before publishing.
+
+  No suitable official UI screenshot was found for Group Policy Results / RSoP report pages: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-modeling-results,
+  https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn789183(v=ws.11),
+  and https://learn.microsoft.com/en-us/training/modules/advanced-group-policy-troubleshooting/5-analyze-resultant-policy
+  contain no usable screenshot (only diagrams/text).
+
+  No suitable official dcdiag output screenshot was found; the repadmin screenshots were sourced from
+  a Microsoft Learn troubleshooting article. PowerShell AD cmdlet reference pages such as Get-ADUser contain
+  no screenshots, so the PowerShell image shows a documented AD DS PowerShell cmdlet''s real console output.
+
+  Several visually strong images were deliberately skipped: logos/icons, decorative badges/SVG diagrams,
+  a tiny 742x86 Entra Connect header strip, a 543x113 PowerShell one-liner snippet, and low-value menu
+  fragments.'

@@ -1,0 +1,7 @@
+.site-tmp/
+__pycache__/
+*.pyc
+.DS_Store
+qa-validation.txt
+validation-inprogress.txt
+qa/.chrome-profile*/
