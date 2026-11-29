@@ -365,6 +365,7 @@ def main() -> int:
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
     (OUT / "assets").mkdir()
+    (OUT / ".nojekyll").write_text("", encoding="utf-8")
 
     search_index = []
     ctx = {
