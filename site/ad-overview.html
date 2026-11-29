@@ -39,7 +39,7 @@
       <h1>Active Directory Overview </h1>
       <p class="summary">The hub of the knowledge base: AD DS is both a directory service and a replicated database whose data spans directory, filesystem and local stores, understood through a seven-layer model.</p>
     </div>
-    <details class="mobile-toc"><summary>On this page</summary><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-l2"><a href="#overview">Overview</a></li><li class="toc-l2"><a href="#why-this-exists">Why this exists</a></li><li class="toc-l2"><a href="#technical-definition">Technical definition</a></li><li class="toc-l2"><a href="#the-ten-knowledge-domains">The ten knowledge domains</a></li><li class="toc-l2"><a href="#the-seven-layer-model">The seven-layer model</a></li><li class="toc-l2"><a href="#relationships-with-other-components">Relationships with other components</a></li><li class="toc-l2"><a href="#common-misconceptions">Common misconceptions</a></li><li class="toc-l2"><a href="#defensive-administrative-relevance">Defensive / administrative relevance</a></li><li class="toc-l2"><a href="#verification-and-investigation">Verification and investigation</a></li><li class="toc-l2"><a href="#limitations-what-this-page-does-not-tell-you">Limitations — What this page does not tell you</a></li><li class="toc-l2"><a href="#related-concepts">Related concepts</a></li></ul></nav></details>
+    <details class="mobile-toc"><summary>On this page</summary><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-l2"><a href="#overview">Overview</a></li><li class="toc-l2"><a href="#why-this-exists">Why this exists</a></li><li class="toc-l2"><a href="#technical-definition">Technical definition</a></li><li class="toc-l2"><a href="#account-types-at-a-glance">Account types at a glance</a></li><li class="toc-l2"><a href="#the-ten-knowledge-domains">The ten knowledge domains</a></li><li class="toc-l2"><a href="#the-seven-layer-model">The seven-layer model</a></li><li class="toc-l2"><a href="#relationships-with-other-components">Relationships with other components</a></li><li class="toc-l2"><a href="#common-misconceptions">Common misconceptions</a></li><li class="toc-l2"><a href="#defensive-administrative-relevance">Defensive / administrative relevance</a></li><li class="toc-l2"><a href="#verification-and-investigation">Verification and investigation</a></li><li class="toc-l2"><a href="#limitations-what-this-page-does-not-tell-you">Limitations — What this page does not tell you</a></li><li class="toc-l2"><a href="#related-concepts">Related concepts</a></li></ul></nav></details>
     <article class="content"><h2 id="overview">Overview</h2>
 <p>Active Directory Domain Services (AD DS) is simultaneously a <strong>directory service</strong> and a <strong>distributed database</strong>. As a directory service it stores and organizes network objects in a centralized, hierarchical, LDAP-queryable data store; as a distributed database it divides that store into partial replicas hosted on multiple domain controllers (DCs), so a client receives a consistent view regardless of which DC it contacts <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview">Microsoft Learn: AD DS overview</a> <a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adod/9003d65b-05eb-4ba1-a006-dd617476319d">Microsoft OpenSpecs: MS-ADOD introduction</a>. This page is the entry point for the knowledge base. It fixes the vocabulary used throughout, presents the layered model that every other page reinforces, and routes the reader to the ten domains where each mechanism is explained in full.</p>
 <h2 id="why-this-exists">Why this exists</h2>
@@ -47,6 +47,60 @@
 <h2 id="technical-definition">Technical definition</h2>
 <p>A <strong>forest</strong> is the security boundary: one or more domains sharing a single schema, configuration container, global catalog, and automatic two-way transitive trusts <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-the-active-directory-logical-model">Microsoft Learn: Understanding the AD Logical Model</a>. A <strong>domain</strong> is a partition of the forest that provides identity, authentication, policy administration, and an independent replication unit whose DCs hold a writable replica of that domain <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-a--reviewing-key-ad-ds-terms">Microsoft Learn: Appendix A — AD DS terms</a>. A <strong>tree</strong> is a set of domains with contiguous DNS names — a naming and trust relationship, not a separate store. <strong>Organizational units (OUs)</strong> are containers inside a domain used to delegate administration and link Group Policy Objects (GPOs). <strong>Sites</strong> are physical network locations that map subnets to DCs for service locality and replication efficiency, and are independent of the logical namespace <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts">Microsoft Learn: AD Replication Concepts</a>.</p>
 <p>Two categories of data must never be conflated. <strong>Directory data</strong> lives in the <code>NTDS.dit</code> Extensible Storage Engine (ESE) database on each DC, logically divided into naming contexts (partitions). The schema and configuration partitions replicate to every DC in the forest; each domain partition replicates to every DC of that domain <a href="https://learn.microsoft.com/en-us/windows/win32/ad/naming-contexts-and-partitions">Microsoft Learn: Naming Contexts and Directory Partitions</a>. <strong>Out-of-directory data</strong> — local SAM accounts, registry hives holding local security policy and cached credentials, LSASS memory, and SYSVOL files — resides outside <code>NTDS.dit</code> and is governed by different mechanisms <a href="https://learn.microsoft.com/en-us/windows-server/security/windows-authentication/credentials-processes-in-windows-authentication">Microsoft Learn: Credentials Processes in Windows Authentication</a>.</p>
+<h2 id="account-types-at-a-glance">Account types at a glance</h2>
+<p>AD DS does not have one kind of "account". The identity used by a person, a machine, a service and the operating system itself are different principal types, and only security-enabled principals can hold rights in an ACL.</p>
+<table>
+<thead>
+<tr>
+<th>Principal type</th>
+<th>Where it lives</th>
+<th>Canonical page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User account</td>
+<td>Domain <code>user</code> object in AD DS (<code>userPrincipalName</code>, <code>sAMAccountName</code>)</td>
+<td><a class="concept-link" href="users.html">Users</a></td>
+</tr>
+<tr>
+<td>Computer / machine account</td>
+<td>Domain <code>computer</code> object; holds its own password and SPNs</td>
+<td><a class="concept-link" href="computers.html">Computers</a></td>
+</tr>
+<tr>
+<td>Group</td>
+<td>Group object; only security groups appear in DACLs</td>
+<td><a class="concept-link" href="groups.html">Groups</a> and <a class="concept-link" href="group-scope-and-membership.html">Group Scope and Membership</a></td>
+</tr>
+<tr>
+<td>Traditional service account</td>
+<td>A domain user object reused as a service identity</td>
+<td><a class="concept-link" href="service-accounts.html">Service Accounts</a></td>
+</tr>
+<tr>
+<td>sMSA / gMSA / dMSA</td>
+<td>Managed-service-account objects in AD DS with system-managed secrets</td>
+<td><a class="concept-link" href="managed-service-accounts.html">Managed Service Accounts</a></td>
+</tr>
+<tr>
+<td>Virtual account</td>
+<td>Local <code>NT SERVICE\&lt;name&gt;</code> identity; authenticates on the network as the computer account</td>
+<td><a class="concept-link" href="service-accounts.html">Service Accounts</a></td>
+</tr>
+<tr>
+<td>Local account</td>
+<td>Local SAM database, outside AD DS</td>
+<td><a class="concept-link" href="windows-security-architecture.html">Windows Security Architecture</a></td>
+</tr>
+<tr>
+<td>Special identity</td>
+<td>Assigned by Windows at logon (Everyone, Authenticated Users, Interactive, Service, …), not stored as membership</td>
+<td><a class="concept-link" href="security-principals.html">Security Principals</a></td>
+</tr>
+</tbody>
+</table>
+<p>The service-account families and their Windows version boundaries are compared in detail on <a class="concept-link" href="service-accounts.html">Service Accounts</a>; the SID-based authorization model shared by all of them is on <a class="concept-link" href="sids.html">SIDs</a> and <a class="concept-link" href="security-principals.html">Security Principals</a>.</p>
 <h2 id="the-ten-knowledge-domains">The ten knowledge domains</h2>
 <p>Each mechanism has exactly one canonical home; other sections cross-link rather than duplicate it.</p>
 <table>
@@ -173,7 +227,7 @@
     <nav class="page-nav"><a class="nav-btn next" href="windows-domain-architecture.html">Next: Windows Domain Architecture</a></nav>
   </main>
   <aside class="context" aria-label="Contextual information">
-    <nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-l2"><a href="#overview">Overview</a></li><li class="toc-l2"><a href="#why-this-exists">Why this exists</a></li><li class="toc-l2"><a href="#technical-definition">Technical definition</a></li><li class="toc-l2"><a href="#the-ten-knowledge-domains">The ten knowledge domains</a></li><li class="toc-l2"><a href="#the-seven-layer-model">The seven-layer model</a></li><li class="toc-l2"><a href="#relationships-with-other-components">Relationships with other components</a></li><li class="toc-l2"><a href="#common-misconceptions">Common misconceptions</a></li><li class="toc-l2"><a href="#defensive-administrative-relevance">Defensive / administrative relevance</a></li><li class="toc-l2"><a href="#verification-and-investigation">Verification and investigation</a></li><li class="toc-l2"><a href="#limitations-what-this-page-does-not-tell-you">Limitations — What this page does not tell you</a></li><li class="toc-l2"><a href="#related-concepts">Related concepts</a></li></ul></nav>
+    <nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-l2"><a href="#overview">Overview</a></li><li class="toc-l2"><a href="#why-this-exists">Why this exists</a></li><li class="toc-l2"><a href="#technical-definition">Technical definition</a></li><li class="toc-l2"><a href="#account-types-at-a-glance">Account types at a glance</a></li><li class="toc-l2"><a href="#the-ten-knowledge-domains">The ten knowledge domains</a></li><li class="toc-l2"><a href="#the-seven-layer-model">The seven-layer model</a></li><li class="toc-l2"><a href="#relationships-with-other-components">Relationships with other components</a></li><li class="toc-l2"><a href="#common-misconceptions">Common misconceptions</a></li><li class="toc-l2"><a href="#defensive-administrative-relevance">Defensive / administrative relevance</a></li><li class="toc-l2"><a href="#verification-and-investigation">Verification and investigation</a></li><li class="toc-l2"><a href="#limitations-what-this-page-does-not-tell-you">Limitations — What this page does not tell you</a></li><li class="toc-l2"><a href="#related-concepts">Related concepts</a></li></ul></nav>
     <div class="context-note">
       <p class="context-title">How to read this page</p>
       <p>Mechanism pages distinguish <strong>where data lives</strong>, <strong>how it is applied</strong>, <strong>how it is evaluated</strong>, and <strong>what a tool can observe</strong>. Defaults are not assumptions — verify the environment.</p>

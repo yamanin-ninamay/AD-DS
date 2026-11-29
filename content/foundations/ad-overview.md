@@ -53,6 +53,23 @@ A **forest** is the security boundary: one or more domains sharing a single sche
 
 Two categories of data must never be conflated. **Directory data** lives in the `NTDS.dit` Extensible Storage Engine (ESE) database on each DC, logically divided into naming contexts (partitions). The schema and configuration partitions replicate to every DC in the forest; each domain partition replicates to every DC of that domain [Microsoft Learn: Naming Contexts and Directory Partitions](https://learn.microsoft.com/en-us/windows/win32/ad/naming-contexts-and-partitions). **Out-of-directory data** — local SAM accounts, registry hives holding local security policy and cached credentials, LSASS memory, and SYSVOL files — resides outside `NTDS.dit` and is governed by different mechanisms [Microsoft Learn: Credentials Processes in Windows Authentication](https://learn.microsoft.com/en-us/windows-server/security/windows-authentication/credentials-processes-in-windows-authentication).
 
+## Account types at a glance
+
+AD DS does not have one kind of "account". The identity used by a person, a machine, a service and the operating system itself are different principal types, and only security-enabled principals can hold rights in an ACL.
+
+| Principal type | Where it lives | Canonical page |
+|---|---|---|
+| User account | Domain `user` object in AD DS (`userPrincipalName`, `sAMAccountName`) | [[users]] |
+| Computer / machine account | Domain `computer` object; holds its own password and SPNs | [[computers]] |
+| Group | Group object; only security groups appear in DACLs | [[groups]] and [[group-scope-and-membership]] |
+| Traditional service account | A domain user object reused as a service identity | [[service-accounts]] |
+| sMSA / gMSA / dMSA | Managed-service-account objects in AD DS with system-managed secrets | [[managed-service-accounts]] |
+| Virtual account | Local `NT SERVICE\<name>` identity; authenticates on the network as the computer account | [[service-accounts]] |
+| Local account | Local SAM database, outside AD DS | [[windows-security-architecture]] |
+| Special identity | Assigned by Windows at logon (Everyone, Authenticated Users, Interactive, Service, …), not stored as membership | [[security-principals]] |
+
+The service-account families and their Windows version boundaries are compared in detail on [[service-accounts]]; the SID-based authorization model shared by all of them is on [[sids]] and [[security-principals]].
+
 ## The ten knowledge domains
 
 Each mechanism has exactly one canonical home; other sections cross-link rather than duplicate it.
