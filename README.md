@@ -36,6 +36,16 @@ adkb/
   site/               # GENERATED output — do not edit by hand
 ```
 
+## Public deployment
+
+The repository is public and GitHub Pages is enabled from branch `main`, folder `/docs`:
+
+- **Site URL:** https://yamanin-ninamay.github.io/AD-DS/
+- `build.py` writes the static site to both `site/` (local use) and `docs/` (Pages source).
+- After content changes: `python3 build.py && python3 validate.py`, then commit and push both trees; Pages republishes automatically.
+
+Because the repo is public, do not commit credentials or private data here. A `.nojekyll` file is generated in both output trees so the pages are served as plain static files.
+
 ## Build and validate
 
 ```bash
