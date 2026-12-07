@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="Schematic of the Active Directory ecosystem">
+  <rect width="900" height="520" fill="#ffffff"/>
+  <style>
+    .box { fill:#f7f8fa; stroke:#c8ced6; stroke-width:1.5; rx:4; }
+    .accent { fill:#eef3f8; stroke:#2a5d8f; stroke-width:1.5; rx:4; }
+    .t { font:600 15px Arial,sans-serif; fill:#20242a; text-anchor:middle; }
+    .s { font:12px Arial,sans-serif; fill:#5b6470; text-anchor:middle; }
+    .l { stroke:#8a96a3; stroke-width:1.4; fill:none; }
+  </style>
+  <text x="450" y="34" class="t" style="font-size:18px">Active Directory ecosystem: stores, evaluators and observers</text>
+
+  <rect class="accent" x="350" y="190" width="200" height="90"/>
+  <text x="450" y="225" class="t">AD DS / NTDS.dit</text>
+  <text x="450" y="248" class="s">LDAP directory store</text>
+
+  <rect class="box" x="70" y="80" width="190" height="70"/>
+  <text x="165" y="108" class="t">Domain controllers</text>
+  <text x="165" y="130" class="s">replication, GC, FSMO</text>
+  <rect class="box" x="70" y="300" width="190" height="70"/>
+  <text x="165" y="328" class="t">SYSVOL / GPT</text>
+  <text x="165" y="350" class="s">GPO settings files</text>
+  <rect class="box" x="70" y="410" width="190" height="70"/>
+  <text x="165" y="438" class="t">Group Policy Container</text>
+  <text x="165" y="460" class="s">GPO metadata in LDAP</text>
+
+  <rect class="box" x="640" y="80" width="190" height="70"/>
+  <text x="735" y="108" class="t">Windows security</text>
+  <text x="735" y="130" class="s">token, LSA, ACL checks</text>
+  <rect class="box" x="640" y="300" width="190" height="70"/>
+  <text x="735" y="328" class="t">Effective machine state</text>
+  <text x="735" y="350" class="s">registry, SAM, services</text>
+  <rect class="box" x="640" y="410" width="190" height="70"/>
+  <text x="735" y="438" class="t">Evidence tools</text>
+  <text x="735" y="460" class="s">GPMC, ADUC, gpresult, logs</text>
+
+  <path class="l" d="M260 115 C300 115 320 200 350 215"/>
+  <path class="l" d="M260 335 C300 335 320 275 350 255"/>
+  <path class="l" d="M260 445 C310 445 320 270 350 255"/>
+  <path class="l" d="M550 215 C590 200 600 115 640 115"/>
+  <path class="l" d="M550 255 C590 265 600 325 640 330"/>
+  <path class="l" d="M550 260 C600 360 610 435 640 440"/>
+  <path class="l" d="M450 280 L450 300"/>
+  <text x="450" y="296" class="s">configuration and identity flow</text>
+</svg>

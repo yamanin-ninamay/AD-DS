@@ -508,7 +508,12 @@ def main() -> int:
     if SITE.exists():
         shutil.rmtree(SITE)
     OUT.rename(SITE)
-    print(f"Built {len(pages)} pages + home; {len(search_index)} search entries into {SITE}")
+    # Also emit a docs/ tree so GitHub Pages can publish from /docs on a free plan.
+    docs = ROOT / "docs"
+    if docs.exists():
+        shutil.rmtree(docs)
+    shutil.copytree(SITE, docs)
+    print(f"Built {len(pages)} pages + home; {len(search_index)} search entries into {SITE} (and docs/)")
     return 0
 
 
